@@ -2,8 +2,9 @@ import { motion } from 'framer-motion'
 import { ArrowDown } from 'phosphor-react'
 
 import profileImg from '../../assets/profile.webp'
+import { Availability } from '../Availability'
 import { SocialLinks } from '../SocialLinks'
-import { fadeUp, rise } from './motion'
+import { rise } from './motion'
 import { IntroContainer } from './styles'
 
 // Abertura em camadas: painel de fundo, nome na vertical e a foto num card sobreposto.
@@ -31,10 +32,14 @@ export function Intro() {
 
           <motion.div className="text" {...rise(0.25)}>
             <h1 id="intro-title">
-              Sou o Oliver Mayer, desenvolvedor fullstack. Construo sistemas em{' '}
-              <span className="key">.NET e C#</span> na Sponte, hoje grupo
-              TOTVS, e produtos em <span className="key">TypeScript</span> nos
-              projetos pessoais.
+              <span className="eyebrow">
+                Oliver Mayer, desenvolvedor fullstack
+              </span>
+              <span className="statement">
+                Construo sistemas em{' '}
+                <span className="key">{'.NET\u00a0e\u00a0C#'}</span>, e produtos
+                web em <span className="key">TypeScript</span>.
+              </span>
             </h1>{' '}
             <a className="scroll" href="#projects">
               <ArrowDown size={28} weight="bold" aria-hidden />
@@ -43,11 +48,14 @@ export function Intro() {
           </motion.div>
         </div>
 
-        <motion.div className="extras" {...fadeUp(0.45)}>
-          <a className="secondary" href="#contact">
-            Entrar em contato
-          </a>
-          <SocialLinks />
+        <motion.div className="extras" {...rise(0.4)}>
+          <Availability />
+          <div className="actions">
+            <a className="primary" href="#contact">
+              Entrar em contato
+            </a>
+            <SocialLinks />
+          </div>
         </motion.div>
       </div>
     </IntroContainer>

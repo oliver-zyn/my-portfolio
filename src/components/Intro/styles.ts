@@ -2,16 +2,15 @@ import { css, styled } from 'styled-components'
 import { desktopQuery } from '../../styles/breakpoints'
 import { container } from '../../styles/layout'
 
-const textLink = css`
-  padding: 0.75rem 0;
+const primaryButton = css`
+  padding: 0.75rem 1.25rem;
+  background: ${(props) => props.theme.accent};
+  color: ${(props) => props.theme.bg};
   font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: ${(props) => props.theme.accent};
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.3em;
+  transition: background-color 0.2s ease;
 
   &:hover {
-    color: ${(props) => props.theme.accent};
+    background: ${(props) => props.theme.text};
   }
 `
 
@@ -22,17 +21,18 @@ export const IntroContainer = styled.section`
   overflow: hidden;
   min-height: 100svh;
 
-  /* Foto, deslocamento do texto em relação a ela e recuo da primeira linha. */
+  /* Foto, deslocamento do texto em relação a ela, recuo das linhas ao lado da foto
+     e a altura da linha do nome, acima do título. */
   --photo: 7.5rem;
   --shift: 0rem;
-  --drop: calc(var(--photo) * 0.8);
   --indent: calc(var(--photo) + 0.75rem);
+  --eyebrow: 3.25rem;
 
   @media ${desktopQuery} {
     --photo: clamp(9rem, 15vw, 16rem);
     --shift: calc(var(--photo) * 0.68);
-    --drop: calc(var(--photo) * 0.73);
     --indent: calc(var(--photo) * 0.32 + 0.75rem);
+    --eyebrow: 2.5rem;
   }
 
   /* Textura de planta técnica: grade fina e planos inclinados em tons de azul-petróleo. */
@@ -99,10 +99,14 @@ export const IntroContainer = styled.section`
     }
   }
 
-  /* O texto começa sobre o canto de baixo da foto, como camadas. */
+  /* O texto começa ao lado da parte de baixo da foto: a primeira linha do título
+     termina perto do pé da foto, e a segunda passa por cima dela, como camadas.
+     O tamanho do título fica aqui para o em do recuo de cima acompanhar a letra. */
   .stage {
     position: relative;
-    padding-top: var(--drop);
+    font-family: ${(props) => props.theme.fontDisplay};
+    font-size: clamp(2rem, 4.4vw, 5.5rem);
+    padding-top: max(0rem, calc(var(--photo) * 1.18 - var(--eyebrow) - 1.5em));
     padding-left: var(--shift);
   }
 
@@ -118,14 +122,10 @@ export const IntroContainer = styled.section`
     box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.35);
   }
 
-  /* A primeira linha começa depois da foto; as seguintes passam por cima da parte de baixo dela. */
   .text {
     position: relative;
-    max-width: 17em;
+    max-width: 14em;
     line-height: 1.02;
-    font-family: ${(props) => props.theme.fontDisplay};
-    font-size: clamp(1.75rem, 3.3vw, 4rem);
-    text-indent: var(--indent);
   }
 
   h1 {
@@ -136,6 +136,31 @@ export const IntroContainer = styled.section`
     letter-spacing: 0.01em;
     text-transform: uppercase;
     text-shadow: 0 0.04em 0.4em rgba(8, 18, 25, 0.55);
+  }
+
+  /* Nome e cargo pequenos, ao lado da foto. */
+  .eyebrow {
+    display: block;
+    margin: 0 0 0.875rem var(--indent);
+    font-family: ${(props) => props.theme.fontBody};
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.05em;
+    color: ${(props) => props.theme.muted};
+    text-shadow: none;
+
+    @media ${desktopQuery} {
+      font-size: clamp(0.8125rem, 0.76rem + 0.2vw, 1rem);
+      letter-spacing: 0.08em;
+    }
+  }
+
+  /* Só a primeira linha do título começa depois da foto. */
+  .statement::before {
+    content: '';
+    display: inline-block;
+    width: var(--indent);
   }
 
   .key {
@@ -162,19 +187,25 @@ export const IntroContainer = styled.section`
   }
 
   .extras {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 1.5rem;
-    margin-top: 2rem;
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
+    margin-top: clamp(2rem, 5vh, 3rem);
     padding-left: var(--shift);
   }
 
-  .secondary {
-    ${textLink}
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
   }
 
-  .extras ul {
+  .primary {
+    ${primaryButton}
+  }
+
+  .actions ul {
     margin-left: -0.625rem;
   }
 `
