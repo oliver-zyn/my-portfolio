@@ -7,7 +7,7 @@ import { label } from '../../styles/typography'
 // Sem borda: o painel some aos poucos antes do fim da abertura.
 const panelFade = 'linear-gradient(to bottom, #000 45%, transparent 95%)'
 
-// Painel de textura no fundo, nome na vertical cortado pela borda e a foto num card por cima.
+// Painel de textura no fundo, nome na vertical cortado pela borda e a foto num card ao lado do texto.
 export const IntroContainer = styled.section`
   position: relative;
   isolation: isolate;
@@ -100,14 +100,17 @@ export const IntroContainer = styled.section`
     }
   }
 
-  /* O tamanho do título acompanha a largura da coluna, para quebrar igual em qualquer tela. */
+  /*
+    O tamanho do título acompanha a largura da coluna, para quebrar igual em qualquer tela.
+    O piso em rem faz o título crescer junto quando a pessoa aumenta o texto do navegador.
+  */
   .content {
     container-type: inline-size;
   }
 
   .statement {
     font-family: ${(props) => props.theme.fontDisplay};
-    font-size: 9.5cqi;
+    font-size: max(1.75rem, 9.5cqi);
     line-height: 1.02;
   }
 

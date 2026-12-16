@@ -62,6 +62,7 @@ export const ContactContainer = styled.section`
     font-size: 1rem;
     font-weight: 400;
     /* O campo não herda o estilo do rótulo que o envolve. */
+    line-height: 1.6;
     color: ${(props) => props.theme.text};
     letter-spacing: normal;
     text-transform: none;
