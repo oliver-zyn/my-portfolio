@@ -4,7 +4,7 @@ import { container, sectionSpacing } from '../../styles/layout'
 
 // Faixa em outro tom de azul-petróleo, para separar o blog do Sobre e do Contato.
 export const BlogContainer = styled.section`
-  background: ${(props) => props.theme.surface};
+  background: var(--grain), ${(props) => props.theme.surface};
 
   .inner {
     ${container}
@@ -64,11 +64,12 @@ export const BlogContainer = styled.section`
     inset: 0;
   }
 
+  /* O contorno do foco vai na área clicável, que cobre o card inteiro. */
   h3 a:focus-visible {
     outline: none;
   }
 
-  article:has(a:focus-visible) {
+  h3 a:focus-visible::after {
     outline: 2px solid ${(props) => props.theme.accent};
     outline-offset: 0.75rem;
   }
@@ -89,7 +90,7 @@ export const BlogContainer = styled.section`
   }
 
   @media ${desktopQuery} {
-    .featured article {
+    .featured .has-cover {
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
       column-gap: clamp(2.5rem, 5vw, 4.5rem);
       align-items: center;
@@ -129,17 +130,17 @@ export const BlogContainer = styled.section`
     gap: 0.75rem;
   }
 
-  .skeleton span {
+  .skeleton .lines span {
     height: 1.25rem;
     background: ${(props) => props.theme.line};
   }
 
-  .skeleton span:first-child {
+  .skeleton .lines span:first-child {
     width: 40%;
     height: 0.875rem;
   }
 
-  .skeleton span:last-child {
+  .skeleton .lines span:last-child {
     width: 75%;
   }
 

@@ -100,11 +100,8 @@ export function Blog() {
         </div>
 
         {status === 'loading' && (
-          <div
-            className="skeleton"
-            aria-busy="true"
-            aria-label="Carregando posts"
-          >
+          <div className="skeleton" aria-busy="true">
+            <p className="sr-only">Carregando posts</p>
             <div className="cover" />
             <div className="lines">
               <span />
@@ -146,7 +143,7 @@ export function Blog() {
                 key={post.id}
                 className={index === 0 ? 'featured' : undefined}
               >
-                <article>
+                <article className={post.cover ? 'has-cover' : undefined}>
                   {post.cover && (
                     <img
                       src={post.cover}
