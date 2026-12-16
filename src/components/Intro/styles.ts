@@ -1,18 +1,11 @@
-import { css, styled } from 'styled-components'
+import { styled } from 'styled-components'
 import { desktopQuery } from '../../styles/breakpoints'
-import { container } from '../../styles/layout'
+import { primaryButton } from '../../styles/buttons'
+import { container, splitColumns } from '../../styles/layout'
+import { label } from '../../styles/typography'
 
-const primaryButton = css`
-  padding: 0.75rem 1.25rem;
-  background: ${(props) => props.theme.accent};
-  color: ${(props) => props.theme.bg};
-  font-weight: 600;
-  transition: background-color 0.2s ease;
-
-  &:hover {
-    background: ${(props) => props.theme.text};
-  }
-`
+// Sem borda: o painel some aos poucos antes do fim da abertura.
+const panelFade = 'linear-gradient(to bottom, #000 45%, transparent 95%)'
 
 // Painel de textura no fundo, nome na vertical cortado pela borda e a foto num card por cima.
 export const IntroContainer = styled.section`
@@ -21,24 +14,10 @@ export const IntroContainer = styled.section`
   overflow: hidden;
   min-height: 100svh;
 
-  /* Foto, deslocamento do texto em relação a ela, recuo das linhas ao lado da foto
-     e a altura da linha do nome, acima do título. */
-  --photo: 7.5rem;
-  --shift: 0rem;
-  --indent: calc(var(--photo) + 0.75rem);
-  --eyebrow: 3.25rem;
-
-  @media ${desktopQuery} {
-    --photo: clamp(9rem, 15vw, 16rem);
-    --shift: calc(var(--photo) * 0.68);
-    --indent: calc(var(--photo) * 0.32 + 0.75rem);
-    --eyebrow: 2.5rem;
-  }
-
   /* Textura de planta técnica: grade fina e planos inclinados em tons de azul-petróleo. */
   .panel {
     position: absolute;
-    inset: calc(var(--header-height) + 4vh) 0 34% 0;
+    inset: calc(var(--header-height) + 4vh) 0 0 0;
     z-index: -2;
     background: linear-gradient(
           to right,
@@ -55,6 +34,8 @@ export const IntroContainer = styled.section`
         #102a39 58% 77%,
         #0b1c27 77%
       );
+    -webkit-mask-image: ${panelFade};
+    mask-image: ${panelFade};
   }
 
   /* O nome vira um elemento gráfico: na vertical, apagado e cortado pelas bordas. */
@@ -85,46 +66,48 @@ export const IntroContainer = styled.section`
     }
   }
 
+  /*
+    Mesma grade dos Projetos: no desktop, o texto começa na coluna da prévia e a foto fica
+    na coluna larga, encostada nele. No celular, a foto vai em cima do texto.
+    O respiro de baixo é o mesmo das seções.
+  */
   .inner {
     ${container}
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
+    display: grid;
+    align-content: end;
+    gap: 1.5rem;
     min-height: 100svh;
     padding-top: calc(var(--header-height) + 2rem);
-    padding-bottom: clamp(2.5rem, 9vh, 5.5rem);
+    padding-bottom: var(--section-space);
 
     @media ${desktopQuery} {
-      padding-left: max(var(--gutter), clamp(16rem, 30vw, 34rem));
+      ${splitColumns}
+      align-items: start;
     }
   }
 
-  /* O texto começa ao lado da parte de baixo da foto: a primeira linha do título
-     termina perto do pé da foto, e a segunda passa por cima dela, como camadas.
-     O tamanho do título fica aqui para o em do recuo de cima acompanhar a letra. */
-  .stage {
-    position: relative;
-    font-family: ${(props) => props.theme.fontDisplay};
-    font-size: clamp(2rem, 4.4vw, 5.5rem);
-    padding-top: max(0rem, calc(var(--photo) * 1.18 - var(--eyebrow) - 1.5em));
-    padding-left: var(--shift);
-  }
-
   .photo {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: var(--photo);
+    width: 7rem;
     height: auto;
     aspect-ratio: 696 / 823;
     object-fit: cover;
     border-radius: 1rem;
     box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.35);
+
+    @media ${desktopQuery} {
+      justify-self: end;
+      width: clamp(9rem, 15vw, 16rem);
+    }
   }
 
-  .text {
-    position: relative;
-    max-width: 14em;
+  /* O tamanho do título acompanha a largura da coluna, para quebrar igual em qualquer tela. */
+  .content {
+    container-type: inline-size;
+  }
+
+  .statement {
+    font-family: ${(props) => props.theme.fontDisplay};
+    font-size: 9.5cqi;
     line-height: 1.02;
   }
 
@@ -132,35 +115,17 @@ export const IntroContainer = styled.section`
     display: inline;
     font-size: inherit;
     font-weight: 800;
-    line-height: 1.02;
+    line-height: inherit;
     letter-spacing: 0.01em;
     text-transform: uppercase;
-    text-shadow: 0 0.04em 0.4em rgba(8, 18, 25, 0.55);
   }
 
-  /* Nome e cargo pequenos, ao lado da foto. */
+  /* Nome e cargo pequenos, acima do título, no estilo dos rótulos. */
   .eyebrow {
+    ${label}
     display: block;
-    margin: 0 0 0.875rem var(--indent);
-    font-family: ${(props) => props.theme.fontBody};
-    font-size: 0.75rem;
-    font-weight: 600;
-    line-height: 1.4;
-    letter-spacing: 0.05em;
+    margin-bottom: 1rem;
     color: ${(props) => props.theme.muted};
-    text-shadow: none;
-
-    @media ${desktopQuery} {
-      font-size: clamp(0.8125rem, 0.76rem + 0.2vw, 1rem);
-      letter-spacing: 0.08em;
-    }
-  }
-
-  /* Só a primeira linha do título começa depois da foto. */
-  .statement::before {
-    content: '';
-    display: inline-block;
-    width: var(--indent);
   }
 
   .key {
@@ -186,19 +151,12 @@ export const IntroContainer = styled.section`
     }
   }
 
-  .extras {
-    display: grid;
-    justify-items: start;
-    gap: 1.25rem;
-    margin-top: clamp(2rem, 5vh, 3rem);
-    padding-left: var(--shift);
-  }
-
   .actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 1rem 1.5rem;
+    margin-top: 2rem;
   }
 
   .primary {
