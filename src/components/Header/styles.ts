@@ -1,4 +1,5 @@
 import { styled } from 'styled-components'
+import { container } from '../../styles/layout'
 
 export const SkipLink = styled.a`
   position: fixed;
@@ -26,14 +27,12 @@ export const HeaderContainer = styled.header<{ $scrolled: boolean }>`
   transition: background-color 0.2s ease, border-color 0.2s ease;
 
   .inner {
+    ${container}
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    max-width: 1200px;
-    height: 4rem;
-    margin: 0 auto;
-    padding: 0 clamp(1.25rem, 4vw, 3rem);
+    height: var(--header-height);
   }
 
   ul {
