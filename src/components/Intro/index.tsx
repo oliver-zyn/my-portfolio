@@ -13,6 +13,11 @@ function handleProjectClick(
   event: MouseEvent<HTMLAnchorElement>,
   slug: string,
 ) {
+  // Ctrl/Cmd/Shift + clique e o botão do meio continuam abrindo o link do jeito normal.
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) {
+    return
+  }
+
   event.preventDefault()
   selectProject(slug)
 }

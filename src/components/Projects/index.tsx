@@ -15,7 +15,12 @@ import { desktopQuery } from '../../styles/breakpoints'
 import { SectionHeader } from '../SectionHeader'
 import { Layout, Preview, ProjectList, ProjectsSection, Row } from './styles'
 
-const HEADER_OFFSET = 80
+// Altura do cabeçalho mais a folga: a mesma do scroll-padding-top do html.
+function headerOffset() {
+  const { scrollPaddingTop } = getComputedStyle(document.documentElement)
+  return parseFloat(scrollPaddingTop) || 80
+}
+
 const OPEN_DURATION = 320
 
 function projectColor(color: string) {
@@ -94,7 +99,7 @@ export function Projects() {
     if (isOpening) {
       scrollTimeout.current = window.setTimeout(() => {
         const row = rowRefs.current[index]
-        if (row && row.getBoundingClientRect().top < HEADER_OFFSET) {
+        if (row && row.getBoundingClientRect().top < headerOffset()) {
           row.scrollIntoView({
             block: 'start',
             behavior: prefersReducedMotion ? 'auto' : 'smooth',
