@@ -1,18 +1,9 @@
 import { useCallback, useEffect, useState } from 'react'
 import { ArrowUpRight } from 'phosphor-react'
 
+import { DevToArticle, fetchDevToArticles } from '../../utils/devTo'
 import { SectionHeader } from '../SectionHeader'
 import { BlogContainer } from './styles'
-
-interface DevToArticle {
-  id: number
-  title: string
-  description: string
-  published_at: string
-  reading_time_minutes: number
-  url: string
-  cover_image: string | null
-}
 
 interface BlogPost {
   id: number
@@ -26,7 +17,6 @@ interface BlogPost {
 
 type Status = 'loading' | 'error' | 'ready'
 
-const DEV_TO_URL = import.meta.env.VITE_DEV_TO_URL
 const DEV_TO_PROFILE = 'https://dev.to/oliverzyn'
 const MAX_POSTS = 6
 
@@ -50,29 +40,32 @@ export function Blog() {
   const [posts, setPosts] = useState<BlogPost[]>([])
   const [status, setStatus] = useState<Status>('loading')
 
-  const loadPosts = useCallback(async (signal?: AbortSignal) => {
-    setStatus('loading')
+  // `isCurrent` evita atualizar o estado depois que o componente sai da tela.
+  const loadPosts = useCallback(
+    async (isCurrent: () => boolean = () => true) => {
+      setStatus('loading')
 
-    try {
-      if (!DEV_TO_URL) throw new Error('VITE_DEV_TO_URL não configurada')
+      try {
+        const articles = await fetchDevToArticles()
+        if (!isCurrent()) return
 
-      const response = await fetch(DEV_TO_URL, { signal })
-      if (!response.ok) throw new Error(`dev.to respondeu ${response.status}`)
-
-      const articles: DevToArticle[] = await response.json()
-      setPosts(articles.slice(0, MAX_POSTS).map(toBlogPost))
-      setStatus('ready')
-    } catch (error) {
-      if (signal?.aborted) return
-      console.error('Erro ao carregar os posts do dev.to:', error)
-      setStatus('error')
-    }
-  }, [])
+        setPosts(articles.slice(0, MAX_POSTS).map(toBlogPost))
+        setStatus('ready')
+      } catch (error) {
+        if (!isCurrent()) return
+        console.error('Erro ao carregar os posts do dev.to:', error)
+        setStatus('error')
+      }
+    },
+    [],
+  )
 
   useEffect(() => {
-    const controller = new AbortController()
-    loadPosts(controller.signal)
-    return () => controller.abort()
+    let current = true
+    loadPosts(() => current)
+    return () => {
+      current = false
+    }
   }, [loadPosts])
 
   return (
