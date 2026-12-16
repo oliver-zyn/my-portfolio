@@ -49,7 +49,7 @@ export const projects: Project[] = [
     imgUrl: '/projects/geocoleta.webp',
     imgAlt:
       'GeoColeta: dashboard escuro com os números de trajetos do período, o mapa com a rota do caminhão em verde e os incidentes, e o resumo da última rota',
-    color: '#3370FF',
+    color: '#3D7AFF',
     codeUrl: 'https://github.com/projetorotasoficina/rotas-web',
   },
   {
