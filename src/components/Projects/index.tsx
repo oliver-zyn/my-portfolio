@@ -1,168 +1,191 @@
 import {
-  BodyProjects,
-  FilterButton,
-  FilterToggleButton,
-  FilterList,
-  ProjectsContainer,
-  ProjectsHeader,
-} from './styles'
+  CSSProperties,
+  FocusEvent,
+  PointerEvent,
+  useEffect,
+  useRef,
+  useState,
+} from 'react'
+import { ArrowUpRight, CaretDown } from 'phosphor-react'
 
-import { Reveal } from '../Reveal'
-import { ProjectCard } from '../ProjectCard'
-import { TitleSection } from '../TitleSection'
-import { useState } from 'react'
 import { projects } from '../../utils/projectsData'
-import { motion } from 'framer-motion'
-import { FunnelSimple, CaretDown } from 'phosphor-react'
+import { useMediaQuery } from '../../hooks/useMediaQuery'
+import { desktopQuery } from '../../styles/breakpoints'
+import { SectionHeader } from '../SectionHeader'
+import { Layout, Preview, ProjectList, ProjectsSection, Row } from './styles'
+
+const HEADER_OFFSET = 80
+
+function projectColor(color: string) {
+  return { '--project-color': color } as CSSProperties
+}
 
 export function Projects() {
-  const titleProjectsArray = [
-    'M',
-    'e',
-    'u',
-    's',
-    ' ',
-    'P',
-    'r',
-    'o',
-    'j',
-    'e',
-    't',
-    'o',
-    's',
-  ]
+  const isDesktop = useMediaQuery(desktopQuery)
+  const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
+  const [activeIndex, setActiveIndex] = useState<number | null>(0)
+  const rowRefs = useRef<(HTMLLIElement | null)[]>([])
 
-  const [selectedFilter, setselectedFilter] = useState('all')
-  const [isFilterExpanded, setIsFilterExpanded] = useState(false)
+  // No desktop sempre há um projeto na prévia.
+  useEffect(() => {
+    if (isDesktop && activeIndex === null) setActiveIndex(0)
+  }, [isDesktop, activeIndex])
 
-  const projectsFilter = projects.filter((project) =>
-    project.tags.includes(selectedFilter),
-  )
+  function handlePointerEnter(event: PointerEvent, index: number) {
+    if (isDesktop && event.pointerType === 'mouse') setActiveIndex(index)
+  }
 
-  const displayedProjects = selectedFilter === 'all' ? projects : projectsFilter
-
-  const getCurrentFilterName = () => {
-    switch (selectedFilter) {
-      case 'all':
-        return 'Todos os projetos'
-      case 'react':
-        return 'Projetos React'
-      case 'next':
-        return 'Projetos Next.js'
-      case 'tailwind':
-        return 'Projetos Tailwind'
-      case 'node':
-        return 'Projetos Node.js'
-      case 'html/css/js':
-        return 'Projetos Html/Css/Js'
-      default:
-        return 'Todos os projetos'
+  // No desktop, o foco pelo teclado (no nome ou nos links) troca a prévia.
+  // No celular, o projeto só abre pelo toque ou pelo Enter, como um acordeão.
+  function handleFocus(event: FocusEvent, index: number) {
+    if (!isDesktop) return
+    if ((event.target as HTMLElement).matches(':focus-visible')) {
+      setActiveIndex(index)
     }
   }
 
-  const handleFilterChange = (filter: string) => {
-    setselectedFilter(filter)
-    setIsFilterExpanded(false)
+  function handleClick(index: number) {
+    if (isDesktop) {
+      setActiveIndex(index)
+      return
+    }
+
+    const isOpening = activeIndex !== index
+    setActiveIndex(isOpening ? index : null)
+
+    // Ao abrir um projeto abaixo de outro aberto, a linha sobe; traz o nome de volta à tela.
+    if (isOpening) {
+      window.setTimeout(() => {
+        const row = rowRefs.current[index]
+        if (row && row.getBoundingClientRect().top < HEADER_OFFSET) {
+          row.scrollIntoView({
+            block: 'start',
+            behavior: prefersReducedMotion ? 'auto' : 'smooth',
+          })
+        }
+      }, 320)
+    }
   }
 
+  const previewIndex = activeIndex ?? 0
+  const previewProject = projects[previewIndex]
+
   return (
-    <Reveal>
-      <ProjectsContainer id="projects">
-        <TitleSection
-          subtitle="Criações"
-          titleLetterArray={titleProjectsArray}
-        />
+    <ProjectsSection id="projects" aria-labelledby="projects-title">
+      <SectionHeader
+        id="projects-title"
+        title="Projetos"
+        description="Produtos próprios, sites para clientes e os primeiros estudos."
+      />
 
-        <ProjectsHeader>
-          <p className="projects-subtitle">
-            Uma coleção dos meus projetos favoritos, desde landing pages até
-            sistemas mais complexos. Cada um conta uma história diferente.
-          </p>
-        </ProjectsHeader>
+      <Layout>
+        <ProjectList>
+          {projects.map((project, index) => {
+            const isActive = activeIndex === index
+            const detailsId = `${project.slug}-details`
 
-        <BodyProjects>
-          <motion.div
-            className="project-filter"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3 }}
-            layout
-          >
-            <FilterToggleButton
-              $isExpanded={isFilterExpanded}
-              onClick={() => setIsFilterExpanded(!isFilterExpanded)}
-            >
-              <div className="toggle-content">
-                <div className="filter-icon">
-                  <FunnelSimple size={16} />
+            return (
+              <Row
+                key={project.slug}
+                ref={(element: HTMLLIElement | null) => {
+                  rowRefs.current[index] = element
+                }}
+                data-active={isActive}
+                style={projectColor(project.color)}
+                onPointerEnter={(event: PointerEvent<HTMLLIElement>) =>
+                  handlePointerEnter(event, index)
+                }
+                onFocus={(event: FocusEvent<HTMLLIElement>) =>
+                  handleFocus(event, index)
+                }
+              >
+                <h3 className="name-heading">
+                  <button
+                    type="button"
+                    aria-expanded={isActive}
+                    aria-controls={detailsId}
+                    onClick={() => handleClick(index)}
+                  >
+                    <span className="name">{project.title}</span>
+                    <CaretDown className="caret" size={28} aria-hidden />
+                  </button>
+                </h3>
+
+                <p className="meta">
+                  {project.category}, {project.year}
+                </p>
+
+                <div className="details" id={detailsId}>
+                  <div className="details-inner">
+                    <div className="shot">
+                      <img
+                        src={project.imgUrl}
+                        alt={project.imgAlt}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <p className="description">{project.description}</p>
+                    <p className="stack">
+                      <span className="sr-only">Tecnologias: </span>
+                      {project.stack.join(', ')}
+                    </p>
+                    <ul className="links">
+                      {project.demoUrl && (
+                        <li>
+                          <a
+                            href={project.demoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            Abrir site
+                            <ArrowUpRight size={16} aria-hidden />
+                            <span className="sr-only">
+                              {' '}
+                              do {project.title} (abre em nova aba)
+                            </span>
+                          </a>
+                        </li>
+                      )}
+                      <li>
+                        <a
+                          href={project.codeUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Ver código
+                          <ArrowUpRight size={16} aria-hidden />
+                          <span className="sr-only">
+                            {' '}
+                            do {project.title} no GitHub (abre em nova aba)
+                          </span>
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
                 </div>
-                <div className="filter-text">
-                  <span className="main-text">{getCurrentFilterName()}</span>
-                  <span className="count-text">
-                    {displayedProjects.length} projeto(s) realizado(s)
-                  </span>
-                </div>
-              </div>
-              <CaretDown className="chevron" size={20} />
-            </FilterToggleButton>
+              </Row>
+            )
+          })}
+        </ProjectList>
 
-            <FilterList $isExpanded={isFilterExpanded}>
-              <div className="filter-buttons">
-                <FilterButton
-                  onClick={() => handleFilterChange('all')}
-                  $active={selectedFilter === 'all'}
-                >
-                  Todos ({projects.length})
-                </FilterButton>
-                <FilterButton
-                  onClick={() => handleFilterChange('react')}
-                  $active={selectedFilter === 'react'}
-                >
-                  React
-                </FilterButton>
-                <FilterButton
-                  onClick={() => handleFilterChange('next')}
-                  $active={selectedFilter === 'next'}
-                >
-                  Next.js
-                </FilterButton>
-                <FilterButton
-                  onClick={() => handleFilterChange('tailwind')}
-                  $active={selectedFilter === 'tailwind'}
-                >
-                  Tailwind
-                </FilterButton>
-                <FilterButton
-                  onClick={() => handleFilterChange('node')}
-                  $active={selectedFilter === 'node'}
-                >
-                  Node.js
-                </FilterButton>
-                <FilterButton
-                  onClick={() => handleFilterChange('html/css/js')}
-                  $active={selectedFilter === 'html/css/js'}
-                >
-                  Html/Css/Js
-                </FilterButton>
-              </div>
-            </FilterList>
-          </motion.div>
-
-          <div className="project-list">
-            {displayedProjects.map((project) => (
-              <ProjectCard
-                key={`${selectedFilter}-${project.title}`}
-                imgUrl={project.imgUrl}
-                codeUrl={project.codeUrl}
-                demoUrl={project.demoUrl}
-                title={project.title}
-                tags={project.tags}
-                description={project.description}
+        <Preview aria-hidden="true" style={projectColor(previewProject.color)}>
+          <div className="frame">
+            {projects.map((project, index) => (
+              <img
+                key={project.slug}
+                src={project.imgUrl}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                data-active={index === previewIndex}
               />
             ))}
           </div>
-        </BodyProjects>
-      </ProjectsContainer>
-    </Reveal>
+          <p className="description">{previewProject.description}</p>
+          <p className="stack">{previewProject.stack.join(', ')}</p>
+        </Preview>
+      </Layout>
+    </ProjectsSection>
   )
 }
