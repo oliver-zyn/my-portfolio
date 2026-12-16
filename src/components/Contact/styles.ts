@@ -26,7 +26,11 @@ export const ContactContainer = styled.section`
     line-height: 0.86;
   }
 
-  .intro p {
+  .availability {
+    margin-bottom: 1.5rem;
+  }
+
+  .intro .lead {
     max-width: 40ch;
     margin: 1.5rem 0 1rem;
     font-size: 1.125rem;

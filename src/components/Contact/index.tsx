@@ -1,4 +1,5 @@
 import { FormEvent, useState } from 'react'
+import { Availability } from '../Availability'
 import { SocialLinks } from '../SocialLinks'
 import { ContactContainer } from './styles'
 
@@ -49,10 +50,11 @@ export function Contact() {
   return (
     <ContactContainer id="contact" aria-labelledby="contact-title">
       <div className="intro">
+        <Availability className="availability" />
         <h2 id="contact-title">Vamos conversar</h2>
-        <p>
-          Sobre um projeto, uma vaga ou uma ideia. Mande uma mensagem pelo
-          formulário ou me chame nas redes.
+        <p className="lead">
+          Conte sobre o projeto ou a vaga. Mande uma mensagem pelo formulário ou
+          me chame nas redes.
         </p>
         <SocialLinks />
       </div>
