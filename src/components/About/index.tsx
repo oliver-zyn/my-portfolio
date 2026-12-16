@@ -26,13 +26,15 @@ export function About() {
         {/* Mesma grade dos Projetos: o texto na coluna larga e a stack na estreita. */}
         <div className="columns">
           <div>
-            <p className="lead">Há 5 anos trabalho na Sponte.</p>
+            <p className="lead">
+              Há 5 anos desenvolvo sistemas e integrações na Sponte by Totvs.
+            </p>
             <p className="body">
-              No dia a dia, desenvolvo e mantenho sistemas ERP e cuido das
-              integrações com vários gateways de pagamento, com foco em
-              processar transações de forma confiável. Nos projetos pessoais,
-              uso o ecossistema JavaScript para tirar ideias do papel, como os
-              projetos acima.
+              Trabalho no desenvolvimento e na manutenção de sistemas ERP e na
+              melhoria das integrações com vários gateways de pagamento, que
+              precisam processar transações de forma confiável e escalável. Nos
+              projetos pessoais, uso React, Next.js e Node, como nos projetos
+              acima.
             </p>
           </div>
 
