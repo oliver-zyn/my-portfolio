@@ -1,17 +1,27 @@
 import { styled } from 'styled-components'
+import { container } from '../../styles/layout'
 
 export const FooterContainer = styled.footer`
-  border-top: 1px solid ${(props) => props.theme.line};
+  background: ${(props) => props.theme.deep};
+
+  /* As cores dos projetos voltam numa linha fina, fechando a página como a faixa da abertura. */
+  .colors {
+    display: flex;
+    height: 0.375rem;
+  }
+
+  .colors span {
+    flex: 1;
+  }
 
   .inner {
+    ${container}
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 2rem clamp(1.25rem, 4vw, 3rem);
+    padding-block: 2.5rem;
     font-size: 0.875rem;
     color: ${(props) => props.theme.muted};
   }

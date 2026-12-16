@@ -1,15 +1,36 @@
 import { styled } from 'styled-components'
 import { desktopQuery } from '../../styles/breakpoints'
+import { container, sectionSpacing } from '../../styles/layout'
 
 export const ContactContainer = styled.section`
+  ${container}
+  ${sectionSpacing}
   display: grid;
-  gap: 2rem;
-  padding: 2rem 0 6rem;
+  gap: 2.5rem;
 
   @media ${desktopQuery} {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: clamp(2.5rem, 5vw, 4.5rem);
     align-items: start;
+  }
+
+  /* A chamada ocupa a largura da coluna, como o nome na abertura. */
+  .intro {
+    container-type: inline-size;
+  }
+
+  h2 {
+    font-family: ${(props) => props.theme.fontDisplay};
+    font-weight: 800;
+    font-size: 24cqi;
+    line-height: 0.86;
+  }
+
+  .intro p {
+    max-width: 40ch;
+    margin: 1.5rem 0 1rem;
+    font-size: 1.125rem;
+    color: ${(props) => props.theme.muted};
   }
 
   .intro ul {

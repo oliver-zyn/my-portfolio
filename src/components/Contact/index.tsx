@@ -1,5 +1,4 @@
 import { FormEvent, useState } from 'react'
-import { SectionHeader } from '../SectionHeader'
 import { SocialLinks } from '../SocialLinks'
 import { ContactContainer } from './styles'
 
@@ -50,11 +49,11 @@ export function Contact() {
   return (
     <ContactContainer id="contact" aria-labelledby="contact-title">
       <div className="intro">
-        <SectionHeader
-          id="contact-title"
-          title="Contato"
-          description="Quer conversar sobre um projeto, uma vaga ou uma ideia? Mande uma mensagem pelo formulário ou me chame nas redes."
-        />
+        <h2 id="contact-title">Vamos conversar</h2>
+        <p>
+          Sobre um projeto, uma vaga ou uma ideia. Mande uma mensagem pelo
+          formulário ou me chame nas redes.
+        </p>
         <SocialLinks />
       </div>
 
