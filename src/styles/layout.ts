@@ -14,7 +14,7 @@ export const sectionSpacing = css`
 `
 
 // A grade do site no desktop: coluna larga e coluna estreita (lista e prévia nos Projetos,
-// capa e texto no Blog, texto e stack no Sobre, foto e texto na abertura).
+// capa e texto no Blog, texto e stack no Sobre; a abertura usa só a coluna estreita, e a foto sai dela).
 export const splitColumns = css`
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   column-gap: var(--column-gap);

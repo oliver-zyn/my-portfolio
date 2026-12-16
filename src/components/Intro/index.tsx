@@ -12,7 +12,7 @@ export function Intro() {
     <IntroContainer id="top" aria-labelledby="intro-title">
       <div className="panel" aria-hidden="true" />
 
-      {/* O nome aqui é só um elemento gráfico; o h1 já diz quem é. */}
+      {/* O nome aqui é só um elemento gráfico: o h1 se apresenta e o alt da foto traz o nome completo. */}
       <div className="vertical-name" aria-hidden="true">
         <span>Oliver</span>
         <span>Mayer</span>
