@@ -85,7 +85,7 @@ export function Projects() {
       <SectionHeader
         id="projects-title"
         title="Projetos"
-        description="Produtos próprios, sites para clientes e os primeiros estudos."
+        description="Produtos próprios, o site de um cliente e os primeiros estudos."
       />
 
       <Layout>
