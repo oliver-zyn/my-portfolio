@@ -33,8 +33,7 @@ export function About() {
               Trabalho no desenvolvimento e na manutenção de sistemas ERP e na
               melhoria das integrações com vários gateways de pagamento, que
               precisam processar transações de forma confiável e escalável. Nos
-              projetos pessoais, uso React, Next.js e Node, como nos projetos
-              acima.
+              meus projetos, uso TypeScript, React, Next.js e Node.js.
             </p>
           </div>
 
