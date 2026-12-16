@@ -96,13 +96,16 @@ export const StatementIntro = styled.section`
       clamp(1rem, 4vh, 3rem);
   }
 
-  h1 {
+  /* O h1 tem o nome, pequeno, e a frase em destaque. */
+  .kicker {
+    display: block;
     font-size: 1.125rem;
     font-weight: 600;
     color: ${(props) => props.theme.muted};
   }
 
   .statement {
+    display: block;
     max-width: 16em;
     margin-top: 1.25rem;
     font-family: ${(props) => props.theme.fontDisplay};
