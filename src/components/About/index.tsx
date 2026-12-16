@@ -1,72 +1,57 @@
-import { AboutContainer, BodyAbout } from './styles'
-import { Brain, ChatsCircle, Palette, UsersThree } from 'phosphor-react'
+import { SectionHeader } from '../SectionHeader'
+import { AboutContainer } from './styles'
 
-import { AboutCard } from '../AboutCard'
-import { Reveal } from '../Reveal'
-import { TitleSection } from '../TitleSection'
-import profileImg from '../../assets/profile.png'
+const stackGroups = [
+  {
+    title: '.NET e C#, no trabalho',
+    items: ['C#', 'ASP.NET', 'VB.NET', 'SQL Server', 'Azure DevOps', 'Jenkins'],
+  },
+  {
+    title: 'Ecossistema JavaScript, nos projetos',
+    items: ['TypeScript', 'React', 'Next.js', 'Node.js', 'Tailwind CSS'],
+  },
+]
 
+// A foto fica só na abertura.
 export function About() {
-  const titleAboutArray = ['S', 'o', 'b', 'r', 'e', ' ', 'm', 'i', 'm']
-
   return (
-    <Reveal>
-      <AboutContainer id="about" className="about-section">
-        <div className="profileImg">
-          <img loading="lazy" src={profileImg} alt="Imagem de Oliver" />
+    <AboutContainer id="about" aria-labelledby="about-title">
+      <div className="inner">
+        <SectionHeader
+          id="about-title"
+          title="Sobre"
+          description="Quem sou e com o que trabalho."
+        />
+
+        {/* Mesma grade dos Projetos: o texto na coluna larga e a stack na estreita. */}
+        <div className="columns">
+          <div>
+            <p className="lead">
+              Há 5 anos desenvolvo sistemas e integrações na Sponte by Totvs.
+            </p>
+            <p className="body">
+              Trabalho no desenvolvimento e na manutenção de sistemas ERP e na
+              melhoria das integrações com vários gateways de pagamento, que
+              precisam processar transações de forma confiável e escalável. Nos
+              meus projetos, uso TypeScript, React, Next.js e Node.js.
+            </p>
+          </div>
+
+          <div>
+            <h3 className="sr-only">Stack</h3>
+            <dl className="stack">
+              {stackGroups.map((group) => (
+                <div key={group.title}>
+                  <dt>{group.title}</dt>
+                  {group.items.map((item) => (
+                    <dd key={item}>{item}</dd>
+                  ))}
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
-
-        <BodyAbout>
-          <div className="title-wrapper">
-            <TitleSection
-              subtitle="Quem sou?"
-              titleLetterArray={titleAboutArray}
-            />
-          </div>
-
-          <div className="aboutTextList">
-            <div className="text-card">
-              <p>
-                Me chamo Oliver, tenho 19 anos e sou um desenvolvedor Fullstack
-                com 3+ anos de experiência profissional em desenvolvimento de
-                sistemas e integrações robustas. Atualmente na Sponte, trabalho
-                no desenvolvimento e manutenção de sistemas ERP, implementando
-                melhorias em integrações com múltiplos gateways de pagamento e
-                desenvolvendo soluções que processam transações de forma
-                confiável e escalável.
-              </p>
-            </div>
-
-            <div className="text-card">
-              <p>
-                Ao longo dos últimos três anos, tive a oportunidade de trabalhar
-                com <strong>VB.NET</strong>, <strong>C#</strong>,{' '}
-                <strong>ASP.NET</strong>, <strong>React</strong>,{' '}
-                <strong>SQL Server</strong>, <strong>Azure DevOps</strong> e{' '}
-                <strong>Jenkins</strong>. Atualmente, venho expandindo minha
-                expertise em <strong>Next.js</strong>, <strong>Node.js</strong>{' '}
-                e <strong>TypeScript</strong> por meio de projetos pessoais.
-              </p>
-            </div>
-          </div>
-
-          <div className="aboutCardList">
-            <AboutCard
-              icon={<ChatsCircle size={28} />}
-              title="Comunicação Efetiva"
-            />
-            <AboutCard
-              icon={<Palette size={28} />}
-              title="Pensamento Criativo"
-            />
-            <AboutCard
-              icon={<UsersThree size={28} />}
-              title="Trabalho em Equipe"
-            />
-            <AboutCard icon={<Brain size={28} />} title="Adaptabilidade" />
-          </div>
-        </BodyAbout>
-      </AboutContainer>
-    </Reveal>
+      </div>
+    </AboutContainer>
   )
 }

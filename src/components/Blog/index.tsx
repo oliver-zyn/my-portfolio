@@ -1,133 +1,172 @@
-import {
-  BlogContainer,
-  BlogCard,
-  BlogGrid,
-  BlogLoading,
-  BlogError,
-} from './styles'
-import { TitleSection } from '../TitleSection'
-import { motion } from 'framer-motion'
-import { Reveal } from '../Reveal'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
+import { ArrowUpRight } from 'phosphor-react'
 
-type BlogPost = {
+import { DevToArticle, fetchDevToArticles } from '../../utils/devTo'
+import { SectionHeader } from '../SectionHeader'
+import { BlogContainer } from './styles'
+
+interface BlogPost {
+  id: number
   title: string
   excerpt: string
   date: string
   readTime: string
-  tags: string[]
   link: string
+  cover: string | null
+}
+
+type Status = 'loading' | 'error' | 'ready'
+
+const DEV_TO_PROFILE = 'https://dev.to/oliverzyn'
+const MAX_POSTS = 6
+
+function toBlogPost(article: DevToArticle): BlogPost {
+  return {
+    id: article.id,
+    title: article.title,
+    excerpt: article.description,
+    date: new Date(article.published_at).toLocaleDateString('pt-BR', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+    }),
+    readTime: `${article.reading_time_minutes} min de leitura`,
+    link: article.url,
+    cover: article.cover_image,
+  }
 }
 
 export function Blog() {
-  const titleBlogArray = ['B', 'l', 'o', 'g']
   const [posts, setPosts] = useState<BlogPost[]>([])
-  const [isLoading, setIsLoading] = useState(true)
-  const [hasError, setHasError] = useState(false)
+  const [status, setStatus] = useState<Status>('loading')
+
+  // `isCurrent` evita atualizar o estado depois que o componente sai da tela.
+  const loadPosts = useCallback(
+    async (isCurrent: () => boolean = () => true) => {
+      setStatus('loading')
+
+      try {
+        const articles = await fetchDevToArticles()
+        if (!isCurrent()) return
+
+        setPosts(articles.slice(0, MAX_POSTS).map(toBlogPost))
+        setStatus('ready')
+      } catch (error) {
+        if (!isCurrent()) return
+        console.error('Erro ao carregar os posts do dev.to:', error)
+        setStatus('error')
+      }
+    },
+    [],
+  )
 
   useEffect(() => {
-    setIsLoading(true)
-    setHasError(false)
-
-    fetch(import.meta.env.VITE_DEV_TO_URL!)
-      .then((res) => res.json())
-      .then((data) => {
-        const formatted = data.map((post: BlogPost & Record<string, any>) => ({
-          title: post.title,
-          excerpt: post.description,
-          date: new Date(post.published_at).toLocaleDateString('pt-BR', {
-            day: '2-digit',
-            month: 'short',
-            year: 'numeric',
-          }),
-          readTime: `${post.reading_time_minutes} min`,
-          tags: post.tag_list,
-          link: post.url,
-        }))
-        setPosts(formatted)
-      })
-      .catch((err) => {
-        console.error('Erro ao carregar posts do Dev.to:', err)
-        setHasError(true)
-      })
-      .finally(() => {
-        setIsLoading(false)
-      })
-  }, [])
+    let current = true
+    loadPosts(() => current)
+    return () => {
+      current = false
+    }
+  }, [loadPosts])
 
   return (
-    <Reveal>
-      <BlogContainer id="blog">
-        <TitleSection subtitle="Insights" titleLetterArray={titleBlogArray} />
+    <BlogContainer id="blog" aria-labelledby="blog-title">
+      <div className="inner">
+        <div className="head">
+          <SectionHeader
+            id="blog-title"
+            title="Blog"
+            description="Textos que publico no dev.to."
+          />
 
-        {isLoading && (
-          <BlogLoading>
-            <div className="loading-grid">
-              {[1, 2, 3].map((i) => (
-                <div key={i} className="skeleton-card">
-                  <div className="skeleton-line short" />
-                  <div className="skeleton-line" />
-                  <div className="skeleton-line" />
-                  <div className="skeleton-line medium" />
-                </div>
-              ))}
+          {status === 'ready' && posts.length > 0 && (
+            <a
+              className="all-posts"
+              href={DEV_TO_PROFILE}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Ver todos no dev.to
+              <ArrowUpRight size={16} aria-hidden />
+              <span className="sr-only"> (abre em nova aba)</span>
+            </a>
+          )}
+        </div>
+
+        {status === 'loading' && (
+          <div className="skeleton" aria-busy="true">
+            <p className="sr-only">Carregando posts</p>
+            <div className="cover" />
+            <div className="lines">
+              <span />
+              <span />
+              <span />
             </div>
-          </BlogLoading>
+          </div>
         )}
 
-        {hasError && (
-          <BlogError>
-            <p>Não foi possível carregar os posts no momento.</p>
-            <button onClick={() => window.location.reload()}>
-              Tentar novamente
-            </button>
-          </BlogError>
-        )}
-
-        {!isLoading && !hasError && (
-          <BlogGrid>
-            {posts.map((post, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
+        {status === 'error' && (
+          <div className="message">
+            <p>
+              Os posts não carregaram. Tente de novo ou leia direto no dev.to.
+            </p>
+            <div className="message-actions">
+              <button type="button" onClick={() => loadPosts()}>
+                Tentar de novo
+              </button>
+              <a
+                href={DEV_TO_PROFILE}
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                <BlogCard
-                  as="a"
-                  href={post.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="blog-card"
-                >
-                  <div className="blog-header">
-                    <div className="blog-meta">
-                      <span className="date">{post.date}</span>
-                      <span className="read-time">
-                        {post.readTime} de leitura
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="blog-content">
-                    <h3>{post.title}</h3>
-                    <p>{post.excerpt}</p>
-
-                    <div className="blog-tags">
-                      {post.tags.map((tag, tagIndex) => (
-                        <span key={tagIndex}>{tag}</span>
-                      ))}
-                    </div>
-
-                    <div className="read-more">Ler mais →</div>
-                  </div>
-                </BlogCard>
-              </motion.div>
-            ))}
-          </BlogGrid>
+                Abrir o dev.to
+              </a>
+            </div>
+          </div>
         )}
-      </BlogContainer>
-    </Reveal>
+
+        {status === 'ready' && posts.length === 0 && (
+          <p className="message">Nenhum post publicado ainda.</p>
+        )}
+
+        {/* O post mais recente ganha destaque; os outros entram numa grade embaixo. */}
+        {status === 'ready' && posts.length > 0 && (
+          <ul className="posts">
+            {posts.map((post, index) => (
+              <li
+                key={post.id}
+                className={index === 0 ? 'featured' : undefined}
+              >
+                <article className={post.cover ? 'has-cover' : undefined}>
+                  {post.cover && (
+                    <img
+                      src={post.cover}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
+                  <div className="body">
+                    <p className="meta">
+                      {post.date}, {post.readTime}
+                    </p>
+                    <h3>
+                      <a
+                        href={post.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {post.title}
+                        <span className="sr-only"> (abre em nova aba)</span>
+                      </a>
+                    </h3>
+                    <p className="excerpt">{post.excerpt}</p>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </BlogContainer>
   )
 }

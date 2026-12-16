@@ -1,216 +1,186 @@
-import { styled, keyframes } from 'styled-components'
+import { styled } from 'styled-components'
+import { desktopQuery } from '../../styles/breakpoints'
+import { container, sectionSpacing, splitColumns } from '../../styles/layout'
+import { label } from '../../styles/typography'
 
-const shimmer = keyframes`
-  0% { background-position: -400px 0; }
-  100% { background-position: 400px 0; }
-`
-
+// Faixa em outro tom de azul-petróleo, para separar o blog do Sobre e do Contato.
 export const BlogContainer = styled.section`
-  width: 100%;
-  margin-top: 7rem;
-`
+  background: var(--grain), ${(props) => props.theme.surface};
 
-export const BlogGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-  gap: 2rem;
-  margin-top: 3rem;
-  align-items: stretch;
-`
-
-export const BlogCard = styled.article`
-  background: rgba(24, 24, 26, 0.4);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(66, 211, 255, 0.2);
-  border-radius: 16px;
-  padding: 1.5rem;
-  transition: all 0.3s ease;
-  cursor: pointer;
-  height: 100%;
-  min-height: 280px;
-  max-width: 530px;
-  display: flex;
-  flex-direction: column;
-
-  &:hover {
-    border-color: ${(props) => props.theme['light-blue']};
-    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4),
-      0 0 0 1px rgba(66, 211, 255, 0.3) inset, 0 0 40px rgba(66, 211, 255, 0.15);
-    transform: translateY(-8px);
+  .inner {
+    ${container}
+    ${sectionSpacing}
   }
 
-  .blog-header {
-    margin-bottom: 1rem;
-  }
-
-  .blog-meta {
+  .head {
     display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
     justify-content: space-between;
-    align-items: center;
-    font-size: 0.8rem;
-    color: ${(props) => props.theme['gray-100']};
-    opacity: 0.8;
-
-    .date {
-      color: ${(props) => props.theme['light-blue']};
-      font-weight: 500;
-    }
-
-    .read-time {
-      font-style: italic;
-    }
+    gap: 0 2rem;
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
   }
 
-  .blog-content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-
-    h3 {
-      font-size: 1.25rem;
-      margin-bottom: 1rem;
-      color: ${(props) => props.theme['text-base']};
-      line-height: 1.4;
-      font-weight: 600;
-      min-height: 3.2rem;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    p {
-      color: ${(props) => props.theme['gray-100']};
-      line-height: 1.6;
-      margin-bottom: 1.5rem;
-      font-size: 0.9rem;
-      flex: 1;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .blog-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.5rem;
-      min-height: 2rem;
-
-      span {
-        background: rgba(66, 211, 255, 0.1);
-        border: 1px solid rgba(66, 211, 255, 0.3);
-        border-radius: 12px;
-        padding: 0.3rem 0.7rem;
-        font-size: 0.7rem;
-        font-weight: 500;
-        color: ${(props) => props.theme['light-blue']};
-        transition: all 0.3s ease;
-        height: fit-content;
-
-        &:hover {
-          background: rgba(66, 211, 255, 0.2);
-          border-color: ${(props) => props.theme['light-blue']};
-        }
-      }
-    }
-
-    .read-more {
-      display: inline-flex;
-      align-items: center;
-      color: ${(props) => props.theme['light-blue']};
-      font-weight: 600;
-      font-size: 0.9rem;
-      text-decoration: none;
-      transition: all 0.3s ease;
-      margin-top: auto;
-
-      &:hover {
-        color: ${(props) => props.theme['text-base']};
-      }
-    }
+  .head > header {
+    margin-bottom: 0;
   }
 
-  @media (max-width: 768px) {
-    min-height: 320px;
-
-    .blog-meta {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.5rem;
-    }
-  }
-`
-
-export const BlogLoading = styled.div`
-  margin-top: 3rem;
-
-  .loading-grid {
+  .posts {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-    gap: 2rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: clamp(2rem, 3vw, 3rem);
+    list-style: none;
   }
 
-  .skeleton-card {
-    background: rgba(24, 24, 26, 0.4);
-    border: 1px solid rgba(66, 211, 255, 0.1);
-    border-radius: 16px;
-    padding: 1.5rem;
-    min-height: 280px;
+  article {
+    position: relative;
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+  }
+
+  article img {
+    width: 100%;
+    aspect-ratio: 1000 / 420;
+    object-fit: cover;
+    background: ${(props) => props.theme.bg};
+  }
+
+  .meta {
+    ${label}
+    color: ${(props) => props.theme.muted};
+  }
+
+  h3 {
+    margin-top: 0.5rem;
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  /* O card inteiro é clicável, mas o nome do link é só o título. */
+  h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  /* O contorno do foco vai na área clicável, que cobre o card inteiro. */
+  h3 a:focus-visible {
+    outline: none;
+  }
+
+  h3 a:focus-visible::after {
+    outline: 2px solid ${(props) => props.theme.accent};
+    outline-offset: 0.75rem;
+  }
+
+  article:hover h3 a {
+    color: ${(props) => props.theme.accent};
+  }
+
+  .excerpt {
+    max-width: 60ch;
+    margin-top: 0.75rem;
+    color: ${(props) => props.theme.muted};
+  }
+
+  /* O post em destaque ocupa a linha toda: capa à esquerda e texto ao lado. */
+  .featured {
+    grid-column: 1 / -1;
+  }
+
+  @media ${desktopQuery} {
+    .featured .has-cover {
+      ${splitColumns}
+      align-items: center;
+    }
+
+    .featured h3 {
+      font-family: ${(props) => props.theme.fontDisplay};
+      font-weight: 800;
+      font-size: clamp(2.25rem, 3.2vw, 3.75rem);
+      line-height: 0.95;
+    }
+
+    .featured .excerpt {
+      font-size: 1.125rem;
+    }
+  }
+
+  .skeleton {
+    display: grid;
+    gap: 1.25rem;
+    animation: pulse 1.6s ease-in-out infinite;
+
+    @media ${desktopQuery} {
+      ${splitColumns}
+      align-items: center;
+    }
+  }
+
+  .skeleton .cover {
+    aspect-ratio: 1000 / 420;
+    background: ${(props) => props.theme.line};
+  }
+
+  .skeleton .lines {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .skeleton .lines span {
+    height: 1.25rem;
+    background: ${(props) => props.theme.line};
+  }
+
+  .skeleton .lines span:first-child {
+    width: 40%;
+    height: 0.875rem;
+  }
+
+  .skeleton .lines span:last-child {
+    width: 75%;
+  }
+
+  @keyframes pulse {
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  .message {
+    max-width: 60ch;
+    color: ${(props) => props.theme.muted};
+  }
+
+  .message-actions {
     display: flex;
-    flex-direction: column;
-    gap: 1rem;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    margin-top: 1rem;
   }
 
-  .skeleton-line {
-    height: 16px;
-    border-radius: 8px;
-    background: linear-gradient(
-      90deg,
-      rgba(66, 211, 255, 0.05) 25%,
-      rgba(66, 211, 255, 0.1) 50%,
-      rgba(66, 211, 255, 0.05) 75%
-    );
-    background-size: 400px 100%;
-    animation: ${shimmer} 1.5s infinite linear;
-
-    &.short {
-      width: 40%;
-    }
-
-    &.medium {
-      width: 60%;
-    }
-  }
-`
-
-export const BlogError = styled.div`
-  margin-top: 3rem;
-  text-align: center;
-  padding: 3rem 1.5rem;
-  background: rgba(24, 24, 26, 0.4);
-  border: 1px solid rgba(66, 211, 255, 0.1);
-  border-radius: 16px;
-
-  p {
-    color: ${(props) => props.theme['gray-100']};
-    font-size: 1rem;
-    margin-bottom: 1.5rem;
-  }
-
-  button {
-    background: transparent;
-    border: 1px solid ${(props) => props.theme['light-blue']};
-    color: ${(props) => props.theme['light-blue']};
-    padding: 0.6rem 1.5rem;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    cursor: pointer;
-    transition: all 0.3s ease;
+  .message-actions button,
+  .message-actions a,
+  .all-posts {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0;
+    font-weight: 600;
+    color: ${(props) => props.theme.text};
+    text-decoration: underline;
+    text-decoration-color: ${(props) => props.theme.accent};
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
 
     &:hover {
-      background: rgba(66, 211, 255, 0.1);
+      color: ${(props) => props.theme.accent};
     }
+  }
+
+  .all-posts {
+    margin-top: 1.25rem;
   }
 `

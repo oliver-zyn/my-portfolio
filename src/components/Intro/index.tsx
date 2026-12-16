@@ -1,59 +1,56 @@
-import {
-  ButtonHome,
-  ButtonGroup,
-  HomeContainer,
-  ImageHome,
-  TitleHome,
-  TypewriterName,
-} from './styles'
-import { RocketLaunch } from 'phosphor-react'
+import { motion } from 'framer-motion'
+import { ArrowDown } from 'phosphor-react'
 
+import profileImg from '../../assets/profile.webp'
+import { SocialLinks } from '../SocialLinks'
+import { rise } from './motion'
+import { IntroContainer } from './styles'
+
+// Abertura em camadas: painel de fundo, nome na vertical e a foto num card encostada no texto.
 export function Intro() {
   return (
-    <HomeContainer>
-      <div>
-        <TitleHome>
-          <span>Olá, eu sou</span>
-          <TypewriterName>Oliverzyn</TypewriterName>
-          <span>
-            Um desenvolvedor fullstack focado em transformar ideias em realidade
-            com código e design moderno.
-          </span>
-        </TitleHome>
+    <IntroContainer id="top" aria-labelledby="intro-title">
+      <div className="panel" aria-hidden="true" />
 
-        <ButtonGroup>
-          <ButtonHome href="#projects">
-            <RocketLaunch size={18} />
-            Ver Projetos
-          </ButtonHome>
-        </ButtonGroup>
+      {/* O nome aqui é só um elemento gráfico: o h1 se apresenta e o alt da foto traz o nome completo. */}
+      <div className="vertical-name" aria-hidden="true">
+        <span>Oliver</span>
+        <span>Mayer</span>
       </div>
 
-      <div>
-        <ImageHome>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="400"
-            height="400"
-            viewBox="0 0 256 256"
-          >
-            <path
-              d="M211.89,119.09a4,4,0,0,0-2.49-2.84l-60.81-22.8,15.33-76.67a4,4,0,0,0-6.84-3.51l-112,120a4,4,0,0,0-1,3.64,4,4,0,0,0,2.49,2.84l60.81,22.8L92.08,239.22a4,4,0,0,0,6.84,3.51l112-120A4,4,0,0,0,211.89,119.09ZM102.68,227l13.24-66.2a4,4,0,0,0-2.52-4.53L55,134.36,153.32,29l-13.24,66.2a4,4,0,0,0,2.52,4.53L201,121.64Z"
-              fill="url(#gradiente)"
-            />
-            <defs>
-              <linearGradient id="gradiente" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#42d3ff"></stop>
-                <stop
-                  offset="100%"
-                  stopColor="#42d3ff"
-                  stopOpacity="0.8"
-                ></stop>
-              </linearGradient>
-            </defs>
-          </svg>
-        </ImageHome>
+      <div className="inner">
+        <motion.div className="content" {...rise(0.2)}>
+          <img
+            className="photo"
+            src={profileImg}
+            alt="Oliver Mayer, de óculos e moletom preto"
+            width={696}
+            height={823}
+          />
+
+          <div className="statement">
+            <h1 id="intro-title">
+              Sou o Oliver, desenvolvedor fullstack especializado em{' '}
+              <span className="key">{'C#, .NET, React e\u00a0TypeScript'}</span>
+            </h1>
+            {/* O ponto fica fora do h1, junto da seta: assim ela nunca vai sozinha para outra linha. */}
+            <span className="end">
+              .{'\u00a0'}
+              <a className="scroll" href="#projects">
+                <ArrowDown size={28} weight="bold" aria-hidden />
+                <span className="sr-only">Ver projetos</span>
+              </a>
+            </span>
+          </div>
+
+          <div className="actions">
+            <a className="primary" href="#contact">
+              Entrar em contato
+            </a>
+            <SocialLinks />
+          </div>
+        </motion.div>
       </div>
-    </HomeContainer>
+    </IntroContainer>
   )
 }

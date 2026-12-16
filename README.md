@@ -1,79 +1,47 @@
-# Portfolio | Oliver Mayer
+# Portfólio | Oliver Mayer
 
-<img src="https://github.com/user-attachments/assets/f408e039-d853-48d2-aaf4-1438d8bd225b" width="600" />
+Meu portfólio pessoal, no ar em https://oliverzyn.com: quem sou, os projetos que construí, os textos do blog e um formulário de contato.
 
-## 📖 Sobre
+![Demo](docs/demo.png)
 
-Meu portfolio pessoal. O site apresenta uma interface moderna com glassmorphism, animações suaves e design responsivo, showcasing projetos, habilidades e experiência profissional na área de tecnologia.
+## Funcionalidades
 
-**Portfólio em produção**: https://oliverzyn.com
+- Abertura em camadas: a foto num card junto da frase de apresentação, o nome na vertical e a chamada para contato.
+- Lista de projetos com prévia: no desktop, passar o mouse ou focar um nome mostra o print, a descrição e a stack ao lado; no celular, tocar no nome abre os detalhes embaixo dele.
+- Cada projeto tem uma cor própria, tirada do print, e links para o site (quando está no ar) e para o código.
+- Seção Sobre com a stack em dois grupos: .NET e C#, e ecossistema JavaScript.
+- Posts do blog carregados da API pública do dev.to, com o mais recente em destaque.
+- Formulário de contato pelo Formspree.
+- Imagens servidas pelo próprio site, SEO no `index.html` (Open Graph e dados estruturados) e sitemap.
+- Funciona com teclado e respeita a preferência de movimento reduzido.
 
-## 💻 Tecnologias utilizadas
+## Stack
 
-- React.js 18
-- TypeScript
-- Vite
-- Styled Components
-- Framer Motion
-- React Awesome Reveal
-- Phosphor React
-- GSAP
-- React Helmet Async
+- React 18, TypeScript e Vite
+- styled-components
+- framer-motion
+- Phosphor Icons
+- Fontes Big Shoulders Display e Archivo (Google Fonts)
 
-## ⚒️ Features
+## Como rodar
 
-- **Design Moderno**: Interface com glassmorphism e efeitos visuais avançados
-- **Animações Fluídas**: Transições suaves usando Framer Motion
-- **Responsividade Completa**: Experiência otimizada para desktop, tablet e mobile
-- **Seção Sobre**: Apresentação pessoal com habilidades e competências
-- **Portfolio de Projetos**: Showcase interativo com filtros por tecnologia
-- **Blog Integration**: Seção de insights e artigos técnicos
-- **Formulário de Contato**: Sistema funcional com validação e feedback
-- **SEO Otimizado**: Meta tags e structured data para melhor indexação
-- **Performance**: Carregamento rápido e otimizações de imagem
-
-## 🔧 Variáveis de Ambiente
-
-Configure as seguintes variáveis copiando `.env.example` para `.env`:
-
-- `VITE_DEV_TO_URL`: URL da API do Dev.to para carregar artigos do blog
-- `VITE_FORM_SPREE_URL`: URL do Formspree para o formulário de contato
-
-## ⚙️ Executando o projeto
-
-Primeiramente, deve-se instalar todas as dependências:
+Pré-requisito: Node.js 18 ou mais novo.
 
 ```bash
 npm install
+cp .env.example .env   # preencha as duas variáveis abaixo
+npm run dev            # http://localhost:5173
 ```
 
-Rodando o projeto em desenvolvimento:
+Variáveis de ambiente:
 
-```bash
-npm run dev
-```
+- `VITE_DEV_TO_URL`: URL da API do dev.to com os posts do blog, por exemplo `https://dev.to/api/articles?username=oliverzyn`.
+- `VITE_FORM_SPREE_URL`: endpoint do Formspree que recebe o formulário de contato.
 
-Realizando build para produção:
+Outros comandos: `npm run build` (build de produção em `dist/`), `npm run preview` (serve o build) e `npm run lint`.
 
-```bash
-npm run build
-```
+Para mudar a lista de projetos, edite `src/utils/projectsData.ts` e coloque o print em `public/projects/`.
 
-Visualizando o build:
+## Status
 
-```bash
-npm run preview
-```
-
-Verificando o código com ESLint:
-
-```bash
-npm run lint
-```
-
-## 📞 Contato
-
-- **LinkedIn**: [linkedin.com/in/oliverzyn](https://linkedin.com/in/oliverzyn)
-- **GitHub**: [github.com/oliver-zyn](https://github.com/oliver-zyn)
-- **Instagram**: [@oliverzyn_](https://instagram.com/oliverzyn_)
-- **Email**: [olivermayer15@gmail.com](mailto:olivermayer15@email.com)
+No ar e em manutenção.

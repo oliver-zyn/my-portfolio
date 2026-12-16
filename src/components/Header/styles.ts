@@ -1,117 +1,87 @@
 import { styled } from 'styled-components'
+import { container } from '../../styles/layout'
+
+export const SkipLink = styled.a`
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 200;
+  padding: 0.5rem 1rem;
+  background: ${(props) => props.theme.accent};
+  color: ${(props) => props.theme.bg};
+  font-weight: 600;
+  transform: translateY(-200%);
+
+  &:focus-visible {
+    transform: none;
+  }
+`
 
 export const HeaderContainer = styled.header<{ $scrolled: boolean }>`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  inset: 0 0 auto;
   z-index: 100;
-  padding: ${(props) => (props.$scrolled ? '1rem 2rem' : '2rem 2rem')};
-  max-width: 1172px;
-  margin: 0 auto;
-  transition: padding 0.3s ease;
-  opacity: 0;
-  animation: onload-title-anim 1s ease forwards;
+  background: ${(props) => (props.$scrolled ? props.theme.bg : 'transparent')};
+  border-bottom: 1px solid
+    ${(props) => (props.$scrolled ? props.theme.line : 'transparent')};
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100vw;
-    height: 100%;
-    background: ${(props) =>
-      props.$scrolled ? 'rgba(18, 18, 20, 0.8)' : 'transparent'};
-    backdrop-filter: ${(props) => (props.$scrolled ? 'blur(12px)' : 'none')};
-    border-bottom: 1px solid
-      ${(props) =>
-        props.$scrolled ? 'rgba(66, 211, 255, 0.1)' : 'transparent'};
-    transition: background 0.3s ease, backdrop-filter 0.3s ease,
-      border-bottom 0.3s ease;
-    z-index: -1;
-  }
-
-  nav {
+  .inner {
+    ${container}
     display: flex;
     align-items: center;
-    gap: 2rem;
+    justify-content: space-between;
+    gap: 1rem;
+    height: var(--header-height);
+  }
 
-    a {
-      font-size: 0.94rem;
-      transition: color 0.2s;
-      position: relative;
-      line-height: 2;
+  ul {
+    display: flex;
+    gap: clamp(0.875rem, 3vw, 2rem);
+    list-style: none;
+  }
 
-      &:is(:hover, :focus) {
-        color: ${(props) => props.theme['text-base']};
-      }
+  nav a {
+    display: inline-block;
+    padding: 0.5rem 0;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: ${(props) => props.theme.muted};
+    transition: color 0.2s ease;
 
-      &:is(:hover, :focus)::after {
-        width: 100%;
-        left: 0%;
-      }
-
-      &::after {
-        content: '';
-        bottom: -2px;
-        left: 50%;
-        position: absolute;
-        width: 0%;
-        height: 1px;
-        background-color: ${(props) => props.theme['text-base']};
-        transition-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1);
-        transition-duration: 0.2s;
-        transition-property: width, left;
-      }
-    }
-
-    @media (max-width: 750px) {
-      gap: 1.2rem;
-
-      a {
-        font-size: 0.85rem;
-      }
-    }
-
-    @media (max-width: 480px) {
-      gap: 0.8rem;
-
-      a {
-        font-size: 0.8rem;
-      }
+    &:hover {
+      color: ${(props) => props.theme.text};
     }
   }
 
-  @keyframes onload-header-anim {
-    0% {
-      transform: translateY(40px);
-      opacity: 0;
+  @media (max-width: 399.98px) {
+    .inner {
+      gap: 0.75rem;
     }
-    100% {
-      transform: translateY(0);
-      opacity: 1;
+
+    ul {
+      gap: 0.75rem;
+    }
+
+    nav a {
+      font-size: 0.875rem;
     }
   }
 `
 
-export const Logo = styled.div`
-  color: ${(props) => props.theme['light-blue']};
-  font-family: 'Roboto Mono', monospace;
-  font-size: 1.05rem;
-  text-shadow: 0px 0px 16px rgba(66, 211, 255, 0.25);
-`
+export const Logo = styled.a`
+  font-family: ${(props) => props.theme.fontDisplay};
+  font-weight: 800;
+  font-size: 1.5rem;
+  line-height: 1;
+  white-space: nowrap;
+  color: ${(props) => props.theme.text};
 
-export const ThemeButton = styled.button`
-  background: transparent;
-  border: none;
-  color: ${(props) => props.theme['gray-100']};
-  transition: color 0.2s;
+  span {
+    color: ${(props) => props.theme.accent};
+  }
 
-  &:is(:hover, :focus) {
-    color: ${(props) => props.theme['text-base']};
+  @media (max-width: 399.98px) {
+    font-size: 1.25rem;
   }
 `

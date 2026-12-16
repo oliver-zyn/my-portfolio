@@ -1,17 +1,20 @@
-import { FooterContainer, Logo } from './styles'
+import { projects } from '../../utils/projectsData'
+import { FooterContainer } from './styles'
 
 export function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
     <FooterContainer>
-      <div>
-        <span>
-          <h3>Oliver Mayer</h3>
-          <p>Copyright © {currentYear}. Todos os direitos reservados</p>
-        </span>
+      <div className="colors" aria-hidden="true">
+        {projects.map((project) => (
+          <span key={project.slug} style={{ background: project.color }} />
+        ))}
+      </div>
 
-        <Logo>{'{ oliver }'}</Logo>
+      <div className="inner">
+        <p>© {currentYear} Oliver Mayer</p>
+        <a href="#top">Voltar ao início</a>
       </div>
     </FooterContainer>
   )

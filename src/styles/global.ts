@@ -1,189 +1,119 @@
 import { createGlobalStyle } from 'styled-components'
 
 export const GlobalStyle = createGlobalStyle`
-  * {
+  *,
+  *::before,
+  *::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
   }
 
+  /*
+    Reservas para a fonte dos títulos enquanto ela carrega (ou se não carregar). A Big Shoulders
+    é bem estreita e o nome da abertura ocupa a largura toda; reduzidas, Arial e Roboto ficam
+    com a mesma largura e o nome não vaza da tela.
+  */
+  @font-face {
+    font-family: 'Big Shoulders Fallback';
+    src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'),
+      local('LiberationSans-Bold');
+    font-weight: 700 800;
+    size-adjust: 66%;
+  }
+
+  @font-face {
+    font-family: 'Big Shoulders Fallback Roboto';
+    src: local('Roboto Bold'), local('Roboto-Bold');
+    font-weight: 700 800;
+    size-adjust: 79%;
+  }
+
+  :root {
+    --gutter: clamp(1.25rem, 4.5vw, 6rem);
+    --content-max: 1800px;
+    --header-height: 4rem;
+    /* Respiro vertical das seções e espaço entre as colunas da grade 7/5, iguais na página toda. */
+    --section-space: clamp(4.5rem, 8vw, 9rem);
+    --column-gap: clamp(2.5rem, 5vw, 4.5rem);
+    /* Grão sutil, usado como fundo para as faixas escuras não ficarem chapadas. */
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.168 0 0 0 -0.063'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
   html {
+    /* O texto cresce um pouco com a tela: 16px até ~1100px de largura, 19px em 2560px. */
+    font-size: clamp(100%, 0.8rem + 0.25vw, 120%);
     scroll-behavior: smooth;
-    overflow-x: hidden;
+    scroll-padding-top: calc(var(--header-height) + 1rem);
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background: ${(props) => props.theme['gray-700']};
-    background: 
-      radial-gradient(circle at 20% 80%, rgba(66, 211, 255, 0.05) 0%, transparent 50%),
-      radial-gradient(circle at 80% 20%, rgba(66, 211, 255, 0.08) 0%, transparent 50%),
-      radial-gradient(circle at 40% 40%, rgba(66, 211, 255, 0.03) 0%, transparent 50%),
-      linear-gradient(135deg, rgba(15,15,15,1) 0%, rgba(9,9,10,1) 71%);
-    color: ${(props) => props.theme['text-base']};
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-    position: relative;
-
-    &::before {
-      content: '';
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: 
-        radial-gradient(600px circle at 50% 200px, rgba(66, 211, 255, 0.03), transparent),
-        radial-gradient(800px circle at 80% 800px, rgba(66, 211, 255, 0.02), transparent),
-        radial-gradient(400px circle at 20% 600px, rgba(66, 211, 255, 0.04), transparent);
-      pointer-events: none;
-      z-index: -1;
-      animation: gradientShift 20s ease-in-out infinite;
-    }
-
-    @keyframes gradientShift {
-      0%, 100% {
-        opacity: 1;
-        transform: translateX(0) translateY(0);
-      }
-      50% {
-        opacity: 0.8;
-        transform: translateX(20px) translateY(-20px);
-      }
-    }
-  }
-
-  body, input, textarea, button {
-    font-family: 'Inter', sans-serif;
-    font-weight: 400;
+    background: var(--grain), ${(props) => props.theme.bg};
+    color: ${(props) => props.theme.text};
+    font-family: ${(props) => props.theme.fontBody};
     font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
   }
 
-  h1, h2, h3, h4, h5, h6, strong {
-    font-weight: 600;
-  }
-
-  a {
-    text-decoration: none;
-    color: ${(props) => props.theme['gray-100']};
+  input,
+  textarea,
+  button {
+    font: inherit;
+    color: inherit;
   }
 
   button {
     cursor: pointer;
+    background: none;
+    border: 0;
   }
 
-  :focus {
-    outline: none;
-  }
-
-  [disabled] {
-    opacity: 0.6;
-    cursor: not-allowed;
-  }
-
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
-  
-  ::-webkit-scrollbar-track {
-    background: ${(props) => props.theme['gray-700']};
-    border-radius: 4px;
-  }
-  
-  ::-webkit-scrollbar-thumb {
-    background: linear-gradient(135deg, ${(props) =>
-      props.theme['light-blue']}, #00a8ff);
-    border-radius: 4px;
-    transition: all 0.3s ease;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    box-shadow: 0 0 10px rgba(66, 211, 255, 0.5);
-    background: linear-gradient(135deg, #00a8ff, ${(props) =>
-      props.theme['light-blue']});
-  }
-
-  ::selection {
-    background: linear-gradient(135deg, rgba(66, 211, 255, 0.3), rgba(0, 168, 255, 0.3));
-    color: ${(props) => props.theme['text-base']};
-  }
-
-  * {
-    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+  a {
+    color: inherit;
+    text-decoration: none;
   }
 
   img {
-    transition: opacity 0.3s ease;
+    display: block;
+    max-width: 100%;
   }
 
-  img[loading="lazy"] {
-    opacity: 0;
-    animation: fadeInImage 0.5s ease forwards;
+  :focus-visible {
+    outline: 2px solid ${(props) => props.theme.accent};
+    outline-offset: 3px;
   }
 
-  @keyframes fadeInImage {
-    to {
-      opacity: 1;
+  ::selection {
+    background: ${(props) => props.theme.accent};
+    color: ${(props) => props.theme.bg};
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
     }
-  }
 
-  .pulse {
-    animation: pulseGlow 2s infinite;
-  }
-
-  @keyframes pulseGlow {
-    0%, 100% {
-      box-shadow: 0 0 20px rgba(66, 211, 255, 0.3);
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
     }
-    50% {
-      box-shadow: 0 0 30px rgba(66, 211, 255, 0.5);
-    }
-  }
-
-  .text-gradient {
-    background: linear-gradient(135deg, ${(props) =>
-      props.theme['text-base']}, ${(props) => props.theme['light-blue']});
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .gradient-button {
-    background: linear-gradient(135deg, ${(props) =>
-      props.theme['light-blue']}, #00a8ff);
-    border: none;
-    color: ${(props) => props.theme['gray-700']};
-    transition: all 0.3s ease;
-
-    &:hover {
-      background: linear-gradient(135deg, #00a8ff, #0080cc);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 30px rgba(66, 211, 255, 0.4);
-    }
-  }
-
-  .spinner {
-    width: 20px;
-    height: 20px;
-    border: 2px solid rgba(66, 211, 255, 0.3);
-    border-top: 2px solid ${(props) => props.theme['light-blue']};
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
-  }
-
-  @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-  }
-
-  .scroll-progress {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 3px;
-    background: linear-gradient(90deg, ${(props) =>
-      props.theme['light-blue']}, #00a8ff);
-    transform-origin: left;
-    z-index: 1000;
   }
 `

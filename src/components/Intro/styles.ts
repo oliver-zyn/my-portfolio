@@ -1,305 +1,219 @@
-import styled from 'styled-components'
+import { styled } from 'styled-components'
+import { desktopQuery } from '../../styles/breakpoints'
+import { primaryButton } from '../../styles/buttons'
+import { container } from '../../styles/layout'
 
-export const HomeContainer = styled.section`
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8rem 0;
+// Sem borda: o painel some aos poucos antes do fim da abertura.
+const panelFade = 'linear-gradient(to bottom, #000 45%, transparent 95%)'
 
-  & > div:last-child {
-    transition: 0.2s ease-in-out;
-  }
-
-  & > div:last-child:hover {
-    transform: scale(1.04) rotate(1deg);
-  }
-
-  @media (max-width: 750px) {
-    justify-content: center;
-    text-align: center;
-
-    & > div:first-child {
-      width: 100%;
-
-      h1,
-      .button-group {
-        margin: auto;
-      }
-    }
-  }
-`
-
-export const TitleHome = styled.div`
-  display: flex;
-  flex-direction: column;
-  opacity: 0;
-  animation: onload-title-anim 1s 0.5s ease forwards;
-
-  & > span:first-child {
-    color: ${(props) => props.theme['light-blue']};
-    font-size: 2.3rem;
-    font-family: 'Roboto Mono', monospace;
-    text-shadow: 0px 0px 16px rgba(66, 211, 255, 0.25);
-  }
-
-  & > span:last-child {
-    color: ${(props) => props.theme['gray-100']};
-    font-size: 1.1rem;
-    padding: 1.4rem 0 1.7rem;
-    line-height: 1.7;
-    max-width: 32.5rem;
-  }
-
-  @keyframes onload-title-anim {
-    0% {
-      transform: translateY(-40px);
-      opacity: 0;
-    }
-    100% {
-      transform: translateY(0);
-      opacity: 1;
-    }
-  }
-
-  @media (max-width: 750px) {
-    align-items: center;
-
-    & > span:first-child {
-      font-size: 2rem;
-    }
-
-    & > span:last-child {
-      text-align: center;
-      max-width: 100%;
-      padding: 1.2rem 0 1.5rem;
-    }
-  }
-`
-
-export const TypewriterName = styled.h1`
-  background: linear-gradient(
-    135deg,
-    ${(props) => props.theme['text-base']},
-    ${(props) => props.theme['light-blue']},
-    #00a8ff
-  );
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-size: 200% 200%;
-  font-size: 5.5rem;
-  display: flex;
-  overflow: hidden;
-  white-space: nowrap;
-  width: 0;
-  margin: 0;
-  padding: 0.05em 0;
-  justify-content: flex-start;
-
-  animation: typing 2s steps(9, end) 0.8s forwards,
-    blink-caret 1s step-end 0.8s 3, gradientAnimation 3s ease-in-out 2s infinite;
-
-  border-right: 3px solid ${(props) => props.theme['light-blue']};
-
-  @keyframes typing {
-    from {
-      width: 0;
-    }
-    to {
-      width: 100%;
-      max-width: 27rem;
-    }
-  }
-
-  @keyframes blink-caret {
-    from,
-    to {
-      border-color: transparent;
-    }
-    50% {
-      border-color: ${(props) => props.theme['light-blue']};
-    }
-  }
-
-  @keyframes gradientAnimation {
-    0%,
-    100% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
-    }
-  }
-
-  animation-fill-mode: forwards;
-
-  &::after {
-    content: '';
-    animation: removeBorder 0.1s 3s forwards;
-  }
-
-  @keyframes removeBorder {
-    to {
-      border-right: none;
-    }
-  }
-
-  @media (max-width: 750px) {
-    font-size: 4.5rem;
-    justify-content: center;
-
-    @keyframes typing {
-      from {
-        width: 0;
-      }
-      to {
-        width: 100%;
-        max-width: 100%;
-      }
-    }
-  }
-
-  @media (max-width: 480px) {
-    font-size: 4.8rem;
-
-    @keyframes typing {
-      from {
-        width: 0;
-      }
-      to {
-        width: 100%;
-        max-width: 100%;
-      }
-    }
-  }
-`
-
-export const ButtonGroup = styled.div`
-  display: flex;
-  gap: 1rem;
-  opacity: 0;
-  animation: onload-button-anim 1s 0.5s ease forwards;
-
-  @keyframes onload-button-anim {
-    0% {
-      transform: translateY(40px);
-      opacity: 0;
-    }
-    100% {
-      transform: translateY(0);
-      opacity: 1;
-    }
-  }
-
-  @media (max-width: 600px) {
-    flex-direction: column;
-    align-items: center;
-    gap: 0.8rem;
-  }
-`
-
-export const ButtonHome = styled.a`
-  min-width: 11rem;
-  background: transparent;
-  border: 2px solid ${(props) => props.theme['light-blue']};
-  color: ${(props) => props.theme['light-blue']};
-  padding: 1.1rem 2rem;
-  font-size: 1rem;
-  border-radius: 12px;
+// Painel de textura no fundo, nome na vertical cortado pela borda e a foto num card encostada no texto.
+export const IntroContainer = styled.section`
   position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0.5rem;
+  isolation: isolate;
   overflow: hidden;
-  font-weight: 600;
-  transition: all 0.3s ease;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  backdrop-filter: blur(10px);
-  background: rgba(66, 211, 255, 0.05);
+  min-height: 100svh;
 
-  &::before {
-    content: '';
+  /*
+    Foto e encaixe do texto nela (só no desktop): a foto sai para a esquerda da coluna
+    de texto (--shift); a primeira linha do título começa depois dela (--indent); e o
+    título desce até a primeira linha ficar ao lado do pé da foto (--drop, em em do
+    título), para as linhas seguintes passarem por baixo dela.
+  */
+  --photo: 7rem;
+  --shift: 0rem;
+  --indent: 0rem;
+  --drop: 0rem;
+
+  @media ${desktopQuery} {
+    --photo: clamp(9rem, 15vw, 16rem);
+    --shift: calc(var(--photo) * 0.68);
+    --indent: calc(var(--photo) - var(--shift) + 0.75rem);
+    --drop: max(0rem, calc(var(--photo) * 1.18 - 1.5em));
+
+    /*
+      Posição do bloco: --name-edge é onde termina o nome na vertical (duas linhas de
+      0,86em, menos o 0,1em que passa da borda esquerda); --edge é a margem direita do
+      site, a mesma do cabeçalho; --text é a largura da coluna de texto.
+    */
+    --name-size: clamp(7rem, 36vh, 24rem);
+    --name-edge: calc(var(--name-size) * 1.62);
+    --edge: max(var(--gutter), calc((100% - var(--content-max)) / 2));
+    --text: min(37vw, 40rem);
+  }
+
+  /* Textura de planta técnica: grade fina e planos inclinados em tons de azul-petróleo. */
+  .panel {
     position: absolute;
-    width: 100%;
-    height: 100%;
+    inset: calc(var(--header-height) + 4vh) 0 0 0;
+    z-index: -2;
     background: linear-gradient(
-      135deg,
-      ${(props) => props.theme['light-blue']},
-      #00a8ff
-    );
-    transition: all 0.3s ease;
-    display: block;
-    transform: translateY(100%);
+          to right,
+          rgba(66, 211, 255, 0.07) 1px,
+          transparent 1px
+        )
+        0 0 / 3rem 3rem,
+      linear-gradient(to bottom, rgba(66, 211, 255, 0.07) 1px, transparent 1px)
+        0 0 / 3rem 3rem,
+      linear-gradient(
+        118deg,
+        #0f2432 0 34%,
+        #16384a 34% 58%,
+        #102a39 58% 77%,
+        #0b1c27 77%
+      );
+    -webkit-mask-image: ${panelFade};
+    mask-image: ${panelFade};
+  }
+
+  /* O nome vira um elemento gráfico: na vertical, apagado e cortado pelas bordas. */
+  /* No celular ele preenche o painel acima do texto; no desktop desce até a borda de baixo. */
+  .vertical-name {
+    position: absolute;
+    top: calc(var(--header-height) + 1.5rem);
+    left: -0.1em;
     z-index: -1;
-  }
+    display: flex;
+    flex-direction: column;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: ${(props) => props.theme.fontDisplay};
+    font-weight: 800;
+    font-size: 12rem;
+    line-height: 0.86;
+    text-transform: uppercase;
+    color: rgba(234, 242, 245, 0.08);
+    user-select: none;
+    pointer-events: none;
 
-  &:is(:hover, :focus) {
-    color: ${(props) => props.theme['gray-700']};
-    transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(66, 211, 255, 0.3);
-
-    &::before {
-      transform: translateY(0);
-    }
-  }
-`
-
-export const ImageHome = styled.div`
-  opacity: 0;
-  animation: onload-svg-anim 1s 0.5s ease forwards;
-
-  svg {
-    width: 100%;
-    min-width: 23rem;
-    filter: drop-shadow(0 0 35px #42d3ff);
-    animation: flicker-svg 5s infinite alternate,
-      up-down-svg 5s infinite alternate ease-in-out;
-  }
-
-  @keyframes flicker-svg {
-    0%,
-    18%,
-    22%,
-    25%,
-    53%,
-    57%,
-    100% {
-      opacity: 0.8;
-    }
-
-    20%,
-    24%,
-    55% {
-      opacity: 1;
+    @media ${desktopQuery} {
+      top: auto;
+      bottom: -0.12em;
+      font-size: var(--name-size);
+      color: rgba(234, 242, 245, 0.12);
     }
   }
 
-  @keyframes up-down-svg {
-    0% {
-      transform: translateY(-15px) rotate(0);
-    }
-    100% {
-      transform: translateY(15px) rotate(6deg);
+  /*
+    No desktop, o bloco (foto + texto) fica no centro do espaço entre o nome na vertical
+    e a margem direita: a área começa depois do nome mais a parte da foto que sai para a
+    esquerda, e a coluna de texto fica no meio dela. Se faltar espaço (tela estreita e
+    alta), o bloco avança sobre o nome, que é só fundo. No celular, a foto vai em cima.
+    O respiro de baixo é o mesmo das seções.
+  */
+  .inner {
+    ${container}
+    display: grid;
+    align-content: end;
+    gap: 1.5rem;
+    min-height: 100svh;
+    padding-top: calc(var(--header-height) + 2rem);
+    padding-bottom: var(--section-space);
+
+    @media ${desktopQuery} {
+      max-width: none;
+      grid-template-columns: minmax(0, var(--text));
+      justify-content: center;
+      padding-left: clamp(
+        calc(var(--gutter) + var(--shift)),
+        calc(var(--name-edge) + var(--shift)),
+        calc(100% - var(--edge) - var(--text))
+      );
+      padding-right: var(--edge);
     }
   }
 
-  @keyframes onload-svg-anim {
-    0% {
-      transform: translateX(40px);
-      opacity: 0;
-    }
-    100% {
-      transform: translateX(0);
-      opacity: 1;
+  .photo {
+    width: var(--photo);
+    height: auto;
+    aspect-ratio: 696 / 823;
+    margin-bottom: 1.5rem;
+    object-fit: cover;
+    border-radius: 1rem;
+    box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.35);
+
+    @media ${desktopQuery} {
+      position: absolute;
+      top: 0;
+      left: calc(var(--shift) * -1);
+      margin-bottom: 0;
     }
   }
 
-  @media (max-width: 750px) {
+  /*
+    O tamanho do título acompanha a largura da coluna, para quebrar igual em qualquer tela.
+    O piso em rem faz o título crescer junto quando a pessoa aumenta o texto do navegador.
+  */
+  .content {
+    position: relative;
+    container-type: inline-size;
+  }
+
+  /* Por cima da foto: o texto passa pela parte de baixo dela. */
+  .statement {
+    position: relative;
+    padding-top: var(--drop);
+    font-family: ${(props) => props.theme.fontDisplay};
+    font-size: max(1.75rem, 9.5cqi);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    text-shadow: 0 0.04em 0.4em rgba(8, 18, 25, 0.55);
+  }
+
+  h1 {
+    display: inline;
+    font: inherit;
+  }
+
+  /* Só a primeira linha do título começa depois da foto. */
+  h1::before {
+    content: '';
+    display: inline-block;
+    width: var(--indent);
+  }
+
+  .key {
+    color: ${(props) => props.theme.accent};
+  }
+
+  .end {
+    white-space: nowrap;
+  }
+
+  .scroll {
+    display: inline-flex;
+    vertical-align: -0.15em;
+    margin-left: 0.25em;
+    padding: 0.1em;
+    color: ${(props) => props.theme.text};
+    text-transform: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+
     svg {
-      display: none;
+      width: 1em;
+      height: 1em;
     }
+
+    &:hover {
+      color: ${(props) => props.theme.accent};
+      transform: translateY(0.1em);
+    }
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .primary {
+    ${primaryButton}
+  }
+
+  .actions ul {
+    margin-left: -0.625rem;
   }
 `

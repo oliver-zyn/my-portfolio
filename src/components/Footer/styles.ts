@@ -1,46 +1,37 @@
 import { styled } from 'styled-components'
+import { container } from '../../styles/layout'
 
-export const FooterContainer = styled.section`
-  width: 100%;
-  margin-top: 10rem;
+export const FooterContainer = styled.footer`
+  background: ${(props) => props.theme.deep};
 
-  border-top: 1px solid ${(props) => props.theme['gray-100']};
-
-  & > div {
+  /* As cores dos projetos numa linha fina, uma por projeto, fechando a página. */
+  .colors {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.1rem 0;
-
-    h3 {
-      padding-bottom: 0.5rem;
-    }
-
-    p {
-      font-size: 0.8rem;
-      color: ${(props) => props.theme['gray-100']};
-    }
-
-    @media (max-width: 480px) {
-      h3 {
-        font-size: 0.9rem;
-      }
-
-      p {
-        font-size: 0.7rem;
-      }
-    }
+    height: 0.375rem;
   }
-`
 
-export const Logo = styled.div`
-  color: ${(props) => props.theme['light-blue']};
-  font-family: 'Roboto Mono', monospace;
-  font-size: 1.05rem;
-  text-shadow: 0px 0px 16px rgba(66, 211, 255, 0.25);
-  white-space: nowrap;
+  .colors span {
+    flex: 1;
+  }
 
-  @media (max-width: 480px) {
-    font-size: 0.9rem;
+  .inner {
+    ${container}
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 2.5rem;
+    font-size: 0.875rem;
+    color: ${(props) => props.theme.muted};
+  }
+
+  a {
+    padding: 0.5rem 0;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: ${(props) => props.theme.text};
+    }
   }
 `

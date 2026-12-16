@@ -1,7 +1,8 @@
 import { styled } from 'styled-components'
 
+// Cada seção cuida da própria largura: umas são faixas de fundo de ponta a ponta, outras só têm o container.
 export const HomeContainer = styled.main`
-  max-width: 1172px;
-  margin: auto;
-  padding: 5rem 2rem 0;
+  &:focus {
+    outline: none;
+  }
 `
