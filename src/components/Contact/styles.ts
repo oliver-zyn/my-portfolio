@@ -1,6 +1,8 @@
 import { styled } from 'styled-components'
 import { desktopQuery } from '../../styles/breakpoints'
+import { primaryButton } from '../../styles/buttons'
 import { container, sectionSpacing } from '../../styles/layout'
+import { label } from '../../styles/typography'
 
 export const ContactContainer = styled.section`
   ${container}
@@ -10,16 +12,13 @@ export const ContactContainer = styled.section`
 
   @media ${desktopQuery} {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: clamp(2.5rem, 5vw, 4.5rem);
+    column-gap: var(--column-gap);
     align-items: start;
   }
 
   /* A chamada ocupa a largura da coluna, como o nome na abertura. */
   .intro {
     container-type: inline-size;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
   }
 
   h2 {
@@ -29,14 +28,10 @@ export const ContactContainer = styled.section`
     line-height: 0.86;
   }
 
-  .availability {
-    order: -1;
-    margin-bottom: 1.5rem;
-  }
-
+  /* Mesmo espaçamento e texto do subtítulo das outras seções. */
   .intro .lead {
-    max-width: 40ch;
-    margin: 1.5rem 0 1rem;
+    max-width: 46ch;
+    margin: 1rem 0 1.5rem;
     font-size: 1.125rem;
     color: ${(props) => props.theme.muted};
   }
@@ -51,10 +46,10 @@ export const ContactContainer = styled.section`
   }
 
   label {
+    ${label}
     display: grid;
     gap: 0.5rem;
-    font-size: 0.875rem;
-    font-weight: 600;
+    color: ${(props) => props.theme.muted};
   }
 
   input,
@@ -66,6 +61,10 @@ export const ContactContainer = styled.section`
     border-radius: 0;
     font-size: 1rem;
     font-weight: 400;
+    /* O campo não herda o estilo do rótulo que o envolve. */
+    color: ${(props) => props.theme.text};
+    letter-spacing: normal;
+    text-transform: none;
     transition: border-color 0.2s ease;
 
     &:hover {
@@ -102,16 +101,8 @@ export const ContactContainer = styled.section`
   }
 
   button {
+    ${primaryButton}
     justify-self: start;
-    padding: 0.875rem 1.5rem;
-    background: ${(props) => props.theme.accent};
-    color: ${(props) => props.theme.bg};
-    font-weight: 600;
-    transition: background-color 0.2s ease;
-
-    &:hover:not(:disabled) {
-      background: ${(props) => props.theme.text};
-    }
 
     &:disabled {
       opacity: 0.6;
