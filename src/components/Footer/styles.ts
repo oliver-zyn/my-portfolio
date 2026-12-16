@@ -4,7 +4,7 @@ import { container } from '../../styles/layout'
 export const FooterContainer = styled.footer`
   background: ${(props) => props.theme.deep};
 
-  /* As cores dos projetos voltam numa linha fina, fechando a página como a faixa da abertura. */
+  /* As cores dos projetos numa linha fina, uma por projeto, fechando a página. */
   .colors {
     display: flex;
     height: 0.375rem;

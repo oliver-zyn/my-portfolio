@@ -62,20 +62,6 @@ export const projects: Project[] = [
     demoUrl: 'https://data-defender.netlify.app',
   },
   {
-    slug: 'nightyvfx',
-    title: 'NightyVFX',
-    description:
-      'Portfólio de uma editora de vídeo. A navegação é uma régua de timeline: o scroll vira timecode e cada seção é um clipe que dá para arrastar.',
-    category: 'Cliente',
-    year: 2026,
-    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
-    imgUrl: '/projects/nightyvfx.webp',
-    imgAlt:
-      'NightyVFX: abertura escura com o nome Nighty em destaque e a régua de timeline no rodapé',
-    color: '#B9A3F0',
-    codeUrl: 'https://github.com/oliver-zyn/nighty-portfolio',
-  },
-  {
     slug: 'aureus-agency',
     title: 'Aureus Agency',
     description:
