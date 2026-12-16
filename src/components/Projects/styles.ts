@@ -2,7 +2,7 @@ import { styled } from 'styled-components'
 import { desktopQuery } from '../../styles/breakpoints'
 
 export const ProjectsSection = styled.section`
-  padding: 4rem 0 6rem;
+  padding: 1.5rem 0 6rem;
 `
 
 export const Layout = styled.div`

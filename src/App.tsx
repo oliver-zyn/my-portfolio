@@ -1,19 +1,21 @@
-import { GlobalStyle } from './styles/global'
-import { Home } from './pages/Home'
+import { MotionConfig } from 'framer-motion'
 import { ThemeProvider } from 'styled-components'
-import { darkTheme } from './styles/themes/dark'
 import { HelmetProvider } from 'react-helmet-async'
+
+import { GlobalStyle } from './styles/global'
+import { darkTheme } from './styles/themes/dark'
+import { Home } from './pages/Home'
 import { SEOHead } from './components/SEOHead'
-import { ScrollProgress } from './components/ScrollProgress'
 
 export function App() {
   return (
     <HelmetProvider>
       <ThemeProvider theme={darkTheme}>
-        <SEOHead />
-        <ScrollProgress />
-        <Home />
-        <GlobalStyle />
+        <MotionConfig reducedMotion="user">
+          <SEOHead />
+          <Home />
+          <GlobalStyle />
+        </MotionConfig>
       </ThemeProvider>
     </HelmetProvider>
   )
