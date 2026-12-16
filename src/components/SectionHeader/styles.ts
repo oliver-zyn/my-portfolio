@@ -15,5 +15,7 @@ export const SectionHeaderContainer = styled.header`
     max-width: 46ch;
     font-size: 1.125rem;
     color: ${(props) => props.theme.muted};
+    /* Evita uma palavra sozinha na última linha (onde o navegador suporta). */
+    text-wrap: pretty;
   }
 `
