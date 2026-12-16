@@ -1,4 +1,4 @@
-// O único movimento automático da página: a abertura entra em dois tempos ao carregar.
+// O único movimento automático da página: a abertura entra ao carregar.
 const ease = [0.22, 1, 0.36, 1] as const
 
 // Só desliza, sem começar invisível, para o conteúdo aparecer mesmo antes da animação.

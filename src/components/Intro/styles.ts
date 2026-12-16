@@ -2,17 +2,34 @@ import { styled } from 'styled-components'
 import { desktopQuery } from '../../styles/breakpoints'
 import { primaryButton } from '../../styles/buttons'
 import { container, splitColumns } from '../../styles/layout'
-import { label } from '../../styles/typography'
 
 // Sem borda: o painel some aos poucos antes do fim da abertura.
 const panelFade = 'linear-gradient(to bottom, #000 45%, transparent 95%)'
 
-// Painel de textura no fundo, nome na vertical cortado pela borda e a foto num card ao lado do texto.
+// Painel de textura no fundo, nome na vertical cortado pela borda e a foto num card encostada no texto.
 export const IntroContainer = styled.section`
   position: relative;
   isolation: isolate;
   overflow: hidden;
   min-height: 100svh;
+
+  /*
+    Foto e encaixe do texto nela (só no desktop): a foto sai para a esquerda da coluna
+    de texto (--shift); a primeira linha do título começa depois dela (--indent); e o
+    título desce até a primeira linha ficar ao lado do pé da foto (--drop, em em do
+    título), para as linhas seguintes passarem por baixo dela.
+  */
+  --photo: 7rem;
+  --shift: 0rem;
+  --indent: 0rem;
+  --drop: 0rem;
+
+  @media ${desktopQuery} {
+    --photo: clamp(9rem, 15vw, 16rem);
+    --shift: calc(var(--photo) * 0.68);
+    --indent: calc(var(--photo) - var(--shift) + 0.75rem);
+    --drop: max(0rem, calc(var(--photo) * 1.18 - 1.5em));
+  }
 
   /* Textura de planta técnica: grade fina e planos inclinados em tons de azul-petróleo. */
   .panel {
@@ -67,8 +84,8 @@ export const IntroContainer = styled.section`
   }
 
   /*
-    Mesma grade dos Projetos: no desktop, o texto começa na coluna da prévia e a foto fica
-    na coluna larga, encostada nele. No celular, a foto vai em cima do texto.
+    Mesma grade dos Projetos: no desktop, o texto começa na coluna da prévia, e a foto
+    sai dela para a esquerda. No celular, a foto vai em cima do texto.
     O respiro de baixo é o mesmo das seções.
   */
   .inner {
@@ -82,21 +99,23 @@ export const IntroContainer = styled.section`
 
     @media ${desktopQuery} {
       ${splitColumns}
-      align-items: start;
     }
   }
 
   .photo {
-    width: 7rem;
+    width: var(--photo);
     height: auto;
     aspect-ratio: 696 / 823;
+    margin-bottom: 1.5rem;
     object-fit: cover;
     border-radius: 1rem;
     box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.35);
 
     @media ${desktopQuery} {
-      justify-self: end;
-      width: clamp(9rem, 15vw, 16rem);
+      position: absolute;
+      top: 0;
+      left: calc(var(--shift) * -1);
+      margin-bottom: 0;
     }
   }
 
@@ -105,34 +124,45 @@ export const IntroContainer = styled.section`
     O piso em rem faz o título crescer junto quando a pessoa aumenta o texto do navegador.
   */
   .content {
+    position: relative;
     container-type: inline-size;
+
+    @media ${desktopQuery} {
+      grid-column: 2;
+    }
   }
 
+  /* Por cima da foto: o texto passa pela parte de baixo dela. */
   .statement {
+    position: relative;
+    padding-top: var(--drop);
     font-family: ${(props) => props.theme.fontDisplay};
     font-size: max(1.75rem, 9.5cqi);
+    font-weight: 800;
     line-height: 1.02;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    text-shadow: 0 0.04em 0.4em rgba(8, 18, 25, 0.55);
   }
 
   h1 {
     display: inline;
-    font-size: inherit;
-    font-weight: 800;
-    line-height: inherit;
-    letter-spacing: 0.01em;
-    text-transform: uppercase;
+    font: inherit;
   }
 
-  /* Nome e cargo pequenos, acima do título, no estilo dos rótulos. */
-  .eyebrow {
-    ${label}
-    display: block;
-    margin-bottom: 1rem;
-    color: ${(props) => props.theme.muted};
+  /* Só a primeira linha do título começa depois da foto. */
+  h1::before {
+    content: '';
+    display: inline-block;
+    width: var(--indent);
   }
 
   .key {
     color: ${(props) => props.theme.accent};
+  }
+
+  .end {
+    white-space: nowrap;
   }
 
   .scroll {
@@ -141,6 +171,7 @@ export const IntroContainer = styled.section`
     margin-left: 0.25em;
     padding: 0.1em;
     color: ${(props) => props.theme.text};
+    text-transform: none;
     transition: color 0.2s ease, transform 0.2s ease;
 
     svg {

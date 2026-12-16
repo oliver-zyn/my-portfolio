@@ -6,7 +6,7 @@ import { SocialLinks } from '../SocialLinks'
 import { rise } from './motion'
 import { IntroContainer } from './styles'
 
-// Abertura em camadas: painel de fundo, nome na vertical e a foto num card ao lado do texto.
+// Abertura em camadas: painel de fundo, nome na vertical e a foto num card encostada no texto.
 export function Intro() {
   return (
     <IntroContainer id="top" aria-labelledby="intro-title">
@@ -19,31 +19,28 @@ export function Intro() {
       </div>
 
       <div className="inner">
-        <motion.img
-          className="photo"
-          src={profileImg}
-          alt="Oliver Mayer, de óculos e moletom preto"
-          width={696}
-          height={823}
-          {...rise(0.1)}
-        />
+        <motion.div className="content" {...rise(0.2)}>
+          <img
+            className="photo"
+            src={profileImg}
+            alt="Oliver Mayer, de óculos e moletom preto"
+            width={696}
+            height={823}
+          />
 
-        <motion.div className="content" {...rise(0.25)}>
           <div className="statement">
             <h1 id="intro-title">
-              <span className="eyebrow">
-                Oliver Mayer, desenvolvedor fullstack
-              </span>{' '}
-              <span className="title">
-                Construo sistemas em{' '}
-                <span className="key">{'.NET\u00a0e\u00a0C#'}</span>, e produtos
-                web em <span className="key">TypeScript</span>.
-              </span>
-            </h1>{' '}
-            <a className="scroll" href="#projects">
-              <ArrowDown size={28} weight="bold" aria-hidden />
-              <span className="sr-only">Ver projetos</span>
-            </a>
+              Sou o Oliver, desenvolvedor fullstack especializado em{' '}
+              <span className="key">{'C#, .NET, React e\u00a0TypeScript'}</span>
+            </h1>
+            {/* O ponto fica fora do h1, junto da seta: assim ela nunca vai sozinha para outra linha. */}
+            <span className="end">
+              .{'\u00a0'}
+              <a className="scroll" href="#projects">
+                <ArrowDown size={28} weight="bold" aria-hidden />
+                <span className="sr-only">Ver projetos</span>
+              </a>
+            </span>
           </div>
 
           <div className="actions">
