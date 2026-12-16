@@ -6,7 +6,6 @@ Meu portfólio pessoal, no ar em https://oliverzyn.com: quem sou, os projetos qu
 
 ## Funcionalidades
 
-- Abertura com uma faixa nas cores dos projetos: cada cor leva ao projeto na lista e, com o mouse, mostra o print.
 - Lista de projetos com prévia: no desktop, passar o mouse ou focar um nome mostra o print, a descrição e a stack ao lado; no celular, tocar no nome abre os detalhes embaixo dele.
 - Cada projeto tem uma cor própria, tirada do print, e links para o site (quando está no ar) e para o código.
 - Seção Sobre com foto e a stack em dois grupos: .NET e C#, e ecossistema JavaScript.
