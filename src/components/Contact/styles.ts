@@ -55,8 +55,13 @@ export const ContactContainer = styled.section`
     min-height: 9rem;
   }
 
+  /* Vazia, a região fica fora da tela mas na árvore de acessibilidade, para o leitor anunciar o envio. */
   .status:empty {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
   }
 
   .status[data-type='success'] {
