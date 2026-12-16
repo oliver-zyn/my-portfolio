@@ -9,7 +9,6 @@ import {
 import { ArrowUpRight, CaretDown } from 'phosphor-react'
 
 import { projects } from '../../utils/projectsData'
-import { onProjectSelect, projectAnchor } from '../../utils/projectSelection'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
 import { desktopQuery } from '../../styles/breakpoints'
 import { SectionHeader } from '../SectionHeader'
@@ -27,11 +26,15 @@ function projectColor(color: string) {
   return { '--project-color': color } as CSSProperties
 }
 
-export function Projects() {
+interface ProjectsProps {
+  // Com a abertura compacta, a seção sobe para a lista aparecer na primeira tela.
+  compactTop?: boolean
+}
+
+export function Projects({ compactTop = false }: ProjectsProps) {
   const isDesktop = useMediaQuery(desktopQuery)
   const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
   const [activeIndex, setActiveIndex] = useState<number | null>(0)
-  const sectionRef = useRef<HTMLElement>(null)
   const rowRefs = useRef<(HTMLLIElement | null)[]>([])
   const scrollTimeout = useRef<number>()
 
@@ -41,36 +44,6 @@ export function Projects() {
   useEffect(() => {
     if (isDesktop && activeIndex === null) setActiveIndex(0)
   }, [isDesktop, activeIndex])
-
-  // A faixa de cores da abertura escolhe um projeto: no desktop ele vai para a prévia e a
-  // página desce até a lista; no celular ele abre embaixo do nome.
-  useEffect(
-    () =>
-      onProjectSelect((slug) => {
-        const index = projects.findIndex((project) => project.slug === slug)
-        if (index === -1) return
-
-        const behavior = prefersReducedMotion ? 'auto' : 'smooth'
-        const row = rowRefs.current[index]
-
-        setActiveIndex(index)
-        row?.querySelector('button')?.focus({ preventScroll: true })
-
-        window.clearTimeout(scrollTimeout.current)
-
-        if (isDesktop) {
-          sectionRef.current?.scrollIntoView({ block: 'start', behavior })
-          return
-        }
-
-        // Espera o projeto que estava aberto fechar, senão a linha muda de lugar durante a rolagem.
-        scrollTimeout.current = window.setTimeout(
-          () => row?.scrollIntoView({ block: 'start', behavior }),
-          OPEN_DURATION,
-        )
-      }),
-    [isDesktop, prefersReducedMotion],
-  )
 
   function handlePointerEnter(event: PointerEvent, index: number) {
     if (isDesktop && event.pointerType === 'mouse') setActiveIndex(index)
@@ -115,8 +88,8 @@ export function Projects() {
   return (
     <ProjectsSection
       id="projects"
-      ref={sectionRef}
       aria-labelledby="projects-title"
+      $compactTop={compactTop}
     >
       <SectionHeader
         id="projects-title"
@@ -133,7 +106,6 @@ export function Projects() {
             return (
               <Row
                 key={project.slug}
-                id={projectAnchor(project.slug)}
                 ref={(element: HTMLLIElement | null) => {
                   rowRefs.current[index] = element
                 }}

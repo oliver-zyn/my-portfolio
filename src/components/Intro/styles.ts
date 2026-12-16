@@ -1,88 +1,16 @@
-import { styled } from 'styled-components'
+import { css, styled } from 'styled-components'
 import { desktopQuery } from '../../styles/breakpoints'
 import { container } from '../../styles/layout'
 
-export const IntroContainer = styled.section`
-  display: flex;
-  flex-direction: column;
-  padding-top: calc(var(--header-height) + 2.5rem);
-
-  /* No desktop, a abertura ocupa a primeira tela e a faixa de cores fecha a parte de baixo. */
-  @media ${desktopQuery} {
-    min-height: 100svh;
-    padding-top: calc(var(--header-height) + clamp(1.5rem, 5vh, 4rem));
-  }
-
-  .inner {
-    ${container}
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding-bottom: 2.5rem;
-    container-type: inline-size;
-
-    @media ${desktopQuery} {
-      padding-bottom: clamp(2.5rem, 7vh, 5rem);
-    }
-  }
-
-  /* O nome ocupa a largura do conteúdo: em duas linhas no celular, numa linha só no desktop. */
-  h1 {
-    font-family: ${(props) => props.theme.fontDisplay};
-    font-weight: 800;
-    font-size: 40cqi;
-    line-height: 0.86;
-    color: ${(props) => props.theme.text};
-
-    @media ${desktopQuery} {
-      font-size: 21.8cqi;
-      line-height: 0.84;
-    }
-  }
-
-  /* A máscara de cada linha desce o bastante para não cortar a perna do y. */
-  .line {
-    display: block;
-    overflow: hidden;
-    padding-bottom: 0.2em;
-    margin-bottom: -0.16em;
-
-    @media ${desktopQuery} {
-      display: inline-block;
-      vertical-align: top;
-    }
-  }
-
-  .line > span {
-    display: block;
-  }
-
-  .info {
-    display: grid;
-    gap: 1.75rem;
-    margin-top: 1.75rem;
-
-    @media ${desktopQuery} {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      column-gap: clamp(2.5rem, 5vw, 4.5rem);
-      align-items: end;
-      margin-top: clamp(1.5rem, 5vh, 3.5rem);
-    }
-  }
-
-  .lead {
-    max-width: 38ch;
-    font-size: clamp(1.1875rem, 0.85rem + 0.8vw, 1.75rem);
-    line-height: 1.45;
-  }
+// Partes comuns às três versões da abertura: largura, botões e redes.
+const introBase = css`
+  ${container}
 
   .actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.75rem 1.5rem;
-    margin-bottom: 1rem;
   }
 
   .primary {
@@ -110,95 +38,131 @@ export const IntroContainer = styled.section`
     }
   }
 
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+  }
+
   .cta ul {
     margin-left: -0.625rem;
   }
 
-  /* Faixa de cores dos projetos, de ponta a ponta da tela. */
-  .spectrum ul {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    overflow: hidden;
-    list-style: none;
+  .lead {
+    max-width: 40ch;
+    font-size: clamp(1.125rem, 0.9rem + 0.5vw, 1.375rem);
+    line-height: 1.5;
+  }
+`
 
-    @media ${desktopQuery} {
-      display: flex;
-      height: clamp(4.5rem, 10vh, 6.5rem);
-    }
+const name = css`
+  font-family: ${(props) => props.theme.fontDisplay};
+  font-weight: 800;
+  font-size: clamp(3.5rem, 6vw, 6.5rem);
+  line-height: 0.9;
+`
+
+// A: abertura compacta. Nome e texto numa faixa baixa; a lista de projetos já aparece na primeira tela.
+export const CompactIntro = styled.section`
+  ${introBase}
+  display: grid;
+  gap: 1.5rem;
+  padding-top: calc(var(--header-height) + 2.5rem);
+
+  @media ${desktopQuery} {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: end;
+    padding-top: calc(var(--header-height) + clamp(2.5rem, 7vh, 5rem));
   }
 
-  .spectrum li {
-    min-width: 0;
-
-    @media ${desktopQuery} {
-      flex: 1 1 0;
-      transition: flex-grow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+  h1 {
+    ${name}
   }
 
-  .spectrum a {
-    position: relative;
-    display: flex;
-    align-items: flex-end;
-    height: 100%;
-    min-height: 3.75rem;
-    padding: 0.5rem clamp(0.375rem, 2vw, 0.625rem);
-    overflow: hidden;
-    background: var(--project-color);
-    color: ${(props) => props.theme.bg};
+  .cta {
+    margin-top: 1.5rem;
+  }
+`
 
-    &:focus-visible {
-      outline: 3px solid ${(props) => props.theme.bg};
-      outline-offset: -7px;
-    }
+// B: o destaque é uma frase sobre o trabalho; o nome fica pequeno, em cima.
+export const StatementIntro = styled.section`
+  ${introBase}
+  padding-block: calc(var(--header-height) + 3rem) 1rem;
 
-    @media ${desktopQuery} {
-      padding: 0.75rem 1rem;
-    }
+  @media ${desktopQuery} {
+    padding-block: calc(var(--header-height) + clamp(4rem, 14vh, 9rem))
+      clamp(1rem, 4vh, 3rem);
   }
 
-  .spectrum .name {
+  h1 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: ${(props) => props.theme.muted};
+  }
+
+  .statement {
+    max-width: 16em;
+    margin-top: 1.25rem;
     font-family: ${(props) => props.theme.fontDisplay};
     font-weight: 800;
-    font-size: clamp(0.8125rem, 3.9vw, 0.9375rem);
-    line-height: 1;
-    overflow-wrap: anywhere;
+    font-size: clamp(2.75rem, 5.6vw, 6.25rem);
+    line-height: 0.95;
+  }
+
+  .info {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: clamp(1.75rem, 5vh, 3.5rem);
 
     @media ${desktopQuery} {
-      font-size: clamp(1.125rem, 1.45vw, 1.75rem);
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      column-gap: clamp(2.5rem, 5vw, 4.5rem);
+      align-items: center;
+    }
+  }
+`
+
+// C: retrato pequeno na coluna da direita, alinhado com a prévia dos projetos.
+export const PortraitIntro = styled.section`
+  ${introBase}
+  display: grid;
+  gap: 1.75rem;
+  padding-block: calc(var(--header-height) + 2.5rem) 1rem;
+
+  @media ${desktopQuery} {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: end;
+    padding-block: calc(var(--header-height) + clamp(3rem, 10vh, 7rem))
+      clamp(1rem, 4vh, 3rem);
+  }
+
+  /* No celular, a foto vem antes do nome; no desktop, vai para a coluna da direita. */
+  .photo {
+    order: -1;
+    width: 8.5rem;
+    height: auto;
+    aspect-ratio: 696 / 823;
+    object-fit: cover;
+
+    @media ${desktopQuery} {
+      grid-column: 2;
+      grid-row: 1;
+      width: clamp(12rem, 17vw, 20rem);
     }
   }
 
-  .spectrum img {
-    display: none;
+  h1 {
+    ${name}
   }
 
-  /* Com mouse, a cor escolhida se abre e mostra o print do projeto. */
-  @media ${desktopQuery} and (hover: hover) {
-    .spectrum li:hover,
-    .spectrum li:focus-within {
-      flex-grow: 2.6;
-    }
+  .lead {
+    margin-top: 1.25rem;
+  }
 
-    .spectrum img {
-      display: block;
-      position: absolute;
-      top: 0.75rem;
-      right: 0.75rem;
-      height: calc(100% - 1.5rem);
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      object-position: top;
-      opacity: 0;
-      transform: translateY(0.5rem);
-      transition: opacity 0.3s ease,
-        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .spectrum li:hover img,
-    .spectrum li:focus-within img {
-      opacity: 1;
-      transform: none;
-    }
+  .cta {
+    margin-top: 1.75rem;
   }
 `
