@@ -10,5 +10,12 @@ export const container = css`
 
 // Espaço vertical das seções, proporcional à largura da tela.
 export const sectionSpacing = css`
-  padding-block: clamp(4.5rem, 8vw, 9rem);
+  padding-block: var(--section-space);
+`
+
+// A grade do site no desktop: coluna larga e coluna estreita (lista e prévia nos Projetos,
+// capa e texto no Blog, texto e stack no Sobre, foto e texto na abertura).
+export const splitColumns = css`
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: var(--column-gap);
 `

@@ -33,6 +33,9 @@ export const GlobalStyle = createGlobalStyle`
     --gutter: clamp(1.25rem, 4.5vw, 6rem);
     --content-max: 1800px;
     --header-height: 4rem;
+    /* Respiro vertical das seções e espaço entre as colunas da grade 7/5, iguais na página toda. */
+    --section-space: clamp(4.5rem, 8vw, 9rem);
+    --column-gap: clamp(2.5rem, 5vw, 4.5rem);
     /* Grão sutil, usado como fundo para as faixas escuras não ficarem chapadas. */
     --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.168 0 0 0 -0.063'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }

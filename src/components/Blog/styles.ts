@@ -1,6 +1,7 @@
 import { styled } from 'styled-components'
 import { desktopQuery } from '../../styles/breakpoints'
-import { container, sectionSpacing } from '../../styles/layout'
+import { container, sectionSpacing, splitColumns } from '../../styles/layout'
+import { label } from '../../styles/typography'
 
 // Faixa em outro tom de azul-petróleo, para separar o blog do Sobre e do Contato.
 export const BlogContainer = styled.section`
@@ -46,7 +47,7 @@ export const BlogContainer = styled.section`
   }
 
   .meta {
-    font-size: 0.875rem;
+    ${label}
     color: ${(props) => props.theme.muted};
   }
 
@@ -91,8 +92,7 @@ export const BlogContainer = styled.section`
 
   @media ${desktopQuery} {
     .featured .has-cover {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      column-gap: clamp(2.5rem, 5vw, 4.5rem);
+      ${splitColumns}
       align-items: center;
     }
 
@@ -114,8 +114,7 @@ export const BlogContainer = styled.section`
     animation: pulse 1.6s ease-in-out infinite;
 
     @media ${desktopQuery} {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      column-gap: clamp(2.5rem, 5vw, 4.5rem);
+      ${splitColumns}
       align-items: center;
     }
   }

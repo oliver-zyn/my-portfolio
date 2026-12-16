@@ -1,6 +1,7 @@
 import { styled } from 'styled-components'
 import { desktopQuery } from '../../styles/breakpoints'
-import { container, sectionSpacing } from '../../styles/layout'
+import { container, sectionSpacing, splitColumns } from '../../styles/layout'
+import { label } from '../../styles/typography'
 
 export const ProjectsSection = styled.section`
   ${container}
@@ -12,8 +13,7 @@ export const Layout = styled.div`
   grid-template-columns: minmax(0, 1fr);
 
   @media ${desktopQuery} {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    column-gap: clamp(2.5rem, 5vw, 4.5rem);
+    ${splitColumns}
     align-items: start;
   }
 `
@@ -70,9 +70,9 @@ export const Row = styled.li`
   }
 
   .meta {
+    ${label}
     grid-area: meta;
     margin-top: 0.375rem;
-    font-size: 0.875rem;
     color: ${(props) => props.theme.muted};
   }
 
