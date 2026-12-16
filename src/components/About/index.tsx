@@ -26,10 +26,7 @@ export function About() {
         {/* Mesma grade dos Projetos: o texto na coluna larga e a stack na estreita. */}
         <div className="columns">
           <div>
-            <p className="lead">
-              Sou o Oliver, desenvolvedor fullstack. Há 5 anos trabalho na
-              Sponte.
-            </p>
+            <p className="lead">Há 5 anos trabalho na Sponte.</p>
             <p className="body">
               No dia a dia, desenvolvo e mantenho sistemas ERP e cuido das
               integrações com vários gateways de pagamento, com foco em
