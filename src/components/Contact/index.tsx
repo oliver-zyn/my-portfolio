@@ -50,8 +50,9 @@ export function Contact() {
   return (
     <ContactContainer id="contact" aria-labelledby="contact-title">
       <div className="intro">
-        <Availability className="availability" />
         <h2 id="contact-title">Vamos conversar</h2>
+        {/* Depois do título no código, para quem navega por títulos; na tela, fica acima dele. */}
+        <Availability className="availability" />
         <p className="lead">
           Conte sobre o projeto ou a vaga. Mande uma mensagem pelo formulário ou
           me chame nas redes.

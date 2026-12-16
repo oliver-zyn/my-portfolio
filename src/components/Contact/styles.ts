@@ -17,6 +17,9 @@ export const ContactContainer = styled.section`
   /* A chamada ocupa a largura da coluna, como o nome na abertura. */
   .intro {
     container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   h2 {
@@ -27,6 +30,7 @@ export const ContactContainer = styled.section`
   }
 
   .availability {
+    order: -1;
     margin-bottom: 1.5rem;
   }
 

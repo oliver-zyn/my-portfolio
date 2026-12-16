@@ -16,7 +16,8 @@ export const AvailabilityText = styled.p`
     height: 0.5rem;
     border-radius: 50%;
     background: ${(props) => props.theme.accent};
-    box-shadow: 0 0 0 0.25rem rgba(66, 211, 255, 0.2);
+    box-shadow: 0 0 0 0.25rem
+      color-mix(in srgb, ${(props) => props.theme.accent} 20%, transparent);
     transform: translateY(-0.1em);
   }
 `

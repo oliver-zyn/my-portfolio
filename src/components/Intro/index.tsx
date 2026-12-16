@@ -34,7 +34,7 @@ export function Intro() {
             <h1 id="intro-title">
               <span className="eyebrow">
                 Oliver Mayer, desenvolvedor fullstack
-              </span>
+              </span>{' '}
               <span className="statement">
                 Construo sistemas em{' '}
                 <span className="key">{'.NET\u00a0e\u00a0C#'}</span>, e produtos
