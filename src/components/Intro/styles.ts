@@ -1,7 +1,7 @@
 import { styled } from 'styled-components'
 import { desktopQuery } from '../../styles/breakpoints'
 import { primaryButton } from '../../styles/buttons'
-import { container, splitColumns } from '../../styles/layout'
+import { container } from '../../styles/layout'
 
 // Sem borda: o painel some aos poucos antes do fim da abertura.
 const panelFade = 'linear-gradient(to bottom, #000 45%, transparent 95%)'
@@ -29,6 +29,16 @@ export const IntroContainer = styled.section`
     --shift: calc(var(--photo) * 0.68);
     --indent: calc(var(--photo) - var(--shift) + 0.75rem);
     --drop: max(0rem, calc(var(--photo) * 1.18 - 1.5em));
+
+    /*
+      Posição do bloco: --name-edge é onde termina o nome na vertical (duas linhas de
+      0,86em, menos o 0,1em que passa da borda esquerda); --edge é a margem direita do
+      site, a mesma do cabeçalho; --text é a largura da coluna de texto.
+    */
+    --name-size: clamp(7rem, 36vh, 24rem);
+    --name-edge: calc(var(--name-size) * 1.62);
+    --edge: max(var(--gutter), calc((100% - var(--content-max)) / 2));
+    --text: min(37vw, 40rem);
   }
 
   /* Textura de planta técnica: grade fina e planos inclinados em tons de azul-petróleo. */
@@ -78,14 +88,16 @@ export const IntroContainer = styled.section`
     @media ${desktopQuery} {
       top: auto;
       bottom: -0.12em;
-      font-size: clamp(7rem, 36vh, 24rem);
+      font-size: var(--name-size);
       color: rgba(234, 242, 245, 0.12);
     }
   }
 
   /*
-    Mesma grade dos Projetos: no desktop, o texto começa na coluna da prévia, e a foto
-    sai dela para a esquerda. No celular, a foto vai em cima do texto.
+    No desktop, o bloco (foto + texto) fica no centro do espaço entre o nome na vertical
+    e a margem direita: a área começa depois do nome mais a parte da foto que sai para a
+    esquerda, e a coluna de texto fica no meio dela. Se faltar espaço (tela estreita e
+    alta), o bloco avança sobre o nome, que é só fundo. No celular, a foto vai em cima.
     O respiro de baixo é o mesmo das seções.
   */
   .inner {
@@ -98,7 +110,15 @@ export const IntroContainer = styled.section`
     padding-bottom: var(--section-space);
 
     @media ${desktopQuery} {
-      ${splitColumns}
+      max-width: none;
+      grid-template-columns: minmax(0, var(--text));
+      justify-content: center;
+      padding-left: clamp(
+        calc(var(--gutter) + var(--shift)),
+        calc(var(--name-edge) + var(--shift)),
+        calc(100% - var(--edge) - var(--text))
+      );
+      padding-right: var(--edge);
     }
   }
 
@@ -126,10 +146,6 @@ export const IntroContainer = styled.section`
   .content {
     position: relative;
     container-type: inline-size;
-
-    @media ${desktopQuery} {
-      grid-column: 2;
-    }
   }
 
   /* Por cima da foto: o texto passa pela parte de baixo dela. */
