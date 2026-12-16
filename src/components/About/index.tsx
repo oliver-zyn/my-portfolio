@@ -28,7 +28,7 @@ export function About() {
           <div>
             <p className="lead">
               Sou o Oliver, desenvolvedor fullstack. Há 5 anos trabalho na
-              Sponte, que hoje faz parte do grupo TOTVS.
+              Sponte.
             </p>
             <p className="body">
               No dia a dia, desenvolvo e mantenho sistemas ERP e cuido das
