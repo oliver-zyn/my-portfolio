@@ -6,9 +6,10 @@ Meu portfólio pessoal, no ar em https://oliverzyn.com: quem sou, os projetos qu
 
 ## Funcionalidades
 
+- Abertura em camadas: a foto num card, o nome na vertical e uma frase curta sobre o trabalho, com a chamada para contato.
 - Lista de projetos com prévia: no desktop, passar o mouse ou focar um nome mostra o print, a descrição e a stack ao lado; no celular, tocar no nome abre os detalhes embaixo dele.
 - Cada projeto tem uma cor própria, tirada do print, e links para o site (quando está no ar) e para o código.
-- Seção Sobre com foto e a stack em dois grupos: .NET e C#, e ecossistema JavaScript.
+- Seção Sobre com a stack em dois grupos: .NET e C#, e ecossistema JavaScript.
 - Posts do blog carregados da API pública do dev.to, com o mais recente em destaque.
 - Formulário de contato pelo Formspree.
 - Imagens servidas pelo próprio site, SEO no `index.html` (Open Graph e dados estruturados) e sitemap.
