@@ -25,6 +25,9 @@ export function Projects() {
   const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
   const [activeIndex, setActiveIndex] = useState<number | null>(0)
   const rowRefs = useRef<(HTMLLIElement | null)[]>([])
+  const scrollTimeout = useRef<number>()
+
+  useEffect(() => () => window.clearTimeout(scrollTimeout.current), [])
 
   // No desktop sempre há um projeto na prévia.
   useEffect(() => {
@@ -52,10 +55,11 @@ export function Projects() {
 
     const isOpening = activeIndex !== index
     setActiveIndex(isOpening ? index : null)
+    window.clearTimeout(scrollTimeout.current)
 
     // Ao abrir um projeto abaixo de outro aberto, a linha sobe; traz o nome de volta à tela.
     if (isOpening) {
-      window.setTimeout(() => {
+      scrollTimeout.current = window.setTimeout(() => {
         const row = rowRefs.current[index]
         if (row && row.getBoundingClientRect().top < HEADER_OFFSET) {
           row.scrollIntoView({
