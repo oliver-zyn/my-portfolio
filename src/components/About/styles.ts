@@ -12,29 +12,6 @@ export const AboutContainer = styled.section`
     ${sectionSpacing}
   }
 
-  /* Foto pequena ao lado do texto de abertura. */
-  .intro {
-    display: grid;
-    gap: 1.5rem;
-
-    @media ${desktopQuery} {
-      grid-template-columns: auto minmax(0, 1fr);
-      column-gap: clamp(2rem, 4vw, 3.5rem);
-      align-items: start;
-    }
-  }
-
-  .photo {
-    width: 8rem;
-    height: auto;
-    aspect-ratio: 696 / 823;
-    object-fit: cover;
-
-    @media ${desktopQuery} {
-      width: clamp(9rem, 11vw, 12.5rem);
-    }
-  }
-
   .lead {
     max-width: 32ch;
     font-size: clamp(1.375rem, 1rem + 1vw, 2.125rem);

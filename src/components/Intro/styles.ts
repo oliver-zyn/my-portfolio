@@ -2,18 +2,6 @@ import { css, styled } from 'styled-components'
 import { desktopQuery } from '../../styles/breakpoints'
 import { container } from '../../styles/layout'
 
-const primaryButton = css`
-  padding: 0.75rem 1.25rem;
-  background: ${(props) => props.theme.accent};
-  color: ${(props) => props.theme.bg};
-  font-weight: 600;
-  transition: background-color 0.2s ease;
-
-  &:hover {
-    background: ${(props) => props.theme.text};
-  }
-`
-
 const textLink = css`
   padding: 0.75rem 0;
   font-weight: 600;
@@ -27,127 +15,8 @@ const textLink = css`
   }
 `
 
-// Pontos da linha guia: uma máscara de bolinhas sobre a cor (ou o degradê) de fundo.
-const dots = `radial-gradient(circle, #000 0.1rem, transparent 0.125rem) 0 50% / 0.625rem 100% repeat-x`
-
-// Índice: nome e cargo em cima, o texto curto ao lado e o sumário na largura toda, como o de um livro.
-export const IndexIntro = styled.section`
-  ${container}
-  display: grid;
-  gap: 2.5rem;
-  padding-top: calc(var(--header-height) + 3rem);
-
-  @media ${desktopQuery} {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    column-gap: clamp(2.5rem, 5vw, 4.5rem);
-    row-gap: clamp(2.5rem, 7vh, 4.5rem);
-    align-items: end;
-    padding-top: calc(var(--header-height) + clamp(3rem, 11vh, 7.5rem));
-
-    .index {
-      grid-column: 1 / -1;
-    }
-  }
-
-  h1 {
-    font-family: ${(props) => props.theme.fontDisplay};
-    font-weight: 800;
-    font-size: clamp(3rem, 5vw, 5.25rem);
-    line-height: 0.9;
-  }
-
-  .role {
-    margin-top: 0.75rem;
-    font-size: clamp(1.125rem, 0.95rem + 0.4vw, 1.375rem);
-    color: ${(props) => props.theme.muted};
-  }
-
-  ol {
-    list-style: none;
-    border-top: 1px solid ${(props) => props.theme.line};
-  }
-
-  .index a {
-    display: flex;
-    align-items: baseline;
-    padding: 0.625rem 0 0.5rem;
-    border-bottom: 1px solid ${(props) => props.theme.line};
-    font-family: ${(props) => props.theme.fontDisplay};
-    font-weight: 800;
-    font-size: clamp(2.25rem, 4.2vw, 5rem);
-    line-height: 1;
-    color: ${(props) => props.theme.text};
-    transition: color 0.2s ease;
-  }
-
-  .leader {
-    flex: 1;
-    min-width: 1.5rem;
-    height: 0.375rem;
-    margin-inline: 0.75rem;
-    background: var(--leader, ${(props) => props.theme.dim});
-    -webkit-mask: ${dots};
-    mask: ${dots};
-    opacity: 0.55;
-    transition: opacity 0.2s ease;
-  }
-
-  .count {
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    color: ${(props) => props.theme.muted};
-    transition: color 0.2s ease;
-  }
-
-  .unit {
-    margin-left: 0.5rem;
-    font-family: ${(props) => props.theme.fontBody};
-    font-size: 0.9375rem;
-    font-weight: 500;
-    color: ${(props) => props.theme.muted};
-  }
-
-  .index a:hover,
-  .index a:focus-visible {
-    color: ${(props) => props.theme.accent};
-
-    .leader {
-      opacity: 1;
-    }
-
-    .count {
-      color: ${(props) => props.theme.text};
-    }
-  }
-
-  .index a:focus-visible {
-    outline-offset: 0.25rem;
-  }
-
-  .aside p {
-    max-width: 42ch;
-    color: ${(props) => props.theme.muted};
-  }
-
-  .cta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem 1.5rem;
-    margin-top: 1.5rem;
-  }
-
-  .primary {
-    ${primaryButton}
-  }
-
-  .cta ul {
-    margin-left: -0.625rem;
-  }
-`
-
-// Camadas: painel de textura no fundo, nome na vertical cortado pela borda e a foto num card por cima.
-export const LayersIntro = styled.section`
+// Painel de textura no fundo, nome na vertical cortado pela borda e a foto num card por cima.
+export const IntroContainer = styled.section`
   position: relative;
   isolation: isolate;
   overflow: hidden;
