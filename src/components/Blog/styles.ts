@@ -1,22 +1,48 @@
 import { styled } from 'styled-components'
+import { desktopQuery } from '../../styles/breakpoints'
+import { container, sectionSpacing } from '../../styles/layout'
 
+// Faixa em outro tom de azul-petróleo, para separar o blog do Sobre e do Contato.
 export const BlogContainer = styled.section`
-  padding: 2rem 0 6rem;
+  background: ${(props) => props.theme.surface};
 
-  .posts,
-  .skeleton {
-    list-style: none;
-    border-bottom: 1px solid ${(props) => props.theme.line};
+  .inner {
+    ${container}
+    ${sectionSpacing}
   }
 
-  .posts li {
-    border-top: 1px solid ${(props) => props.theme.line};
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0 2rem;
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
   }
 
-  .posts a {
+  .head > header {
+    margin-bottom: 0;
+  }
+
+  .posts {
     display: grid;
-    gap: 0.375rem;
-    padding: 1.25rem 0;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: clamp(2rem, 3vw, 3rem);
+    list-style: none;
+  }
+
+  article {
+    position: relative;
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+  }
+
+  article img {
+    width: 100%;
+    aspect-ratio: 1000 / 420;
+    object-fit: cover;
+    background: ${(props) => props.theme.bg};
   }
 
   .meta {
@@ -24,31 +50,97 @@ export const BlogContainer = styled.section`
     color: ${(props) => props.theme.muted};
   }
 
-  .title {
-    font-size: 1.25rem;
+  h3 {
+    margin-top: 0.5rem;
+    font-size: 1.375rem;
     font-weight: 600;
-    line-height: 1.3;
-    transition: color 0.2s ease;
+    line-height: 1.25;
   }
 
-  .posts a:hover .title {
+  /* O card inteiro é clicável, mas o nome do link é só o título. */
+  h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  h3 a:focus-visible {
+    outline: none;
+  }
+
+  article:has(a:focus-visible) {
+    outline: 2px solid ${(props) => props.theme.accent};
+    outline-offset: 0.75rem;
+  }
+
+  article:hover h3 a {
     color: ${(props) => props.theme.accent};
   }
 
   .excerpt {
-    max-width: 70ch;
+    max-width: 60ch;
+    margin-top: 0.75rem;
     color: ${(props) => props.theme.muted};
   }
 
-  .skeleton li {
-    height: 7.25rem;
-    border-top: 1px solid ${(props) => props.theme.line};
-    background: linear-gradient(
-        ${(props) => props.theme.surface},
-        ${(props) => props.theme.surface}
-      )
-      0 1.25rem / 60% 1.25rem no-repeat;
+  /* O post em destaque ocupa a linha toda: capa à esquerda e texto ao lado. */
+  .featured {
+    grid-column: 1 / -1;
+  }
+
+  @media ${desktopQuery} {
+    .featured article {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      column-gap: clamp(2.5rem, 5vw, 4.5rem);
+      align-items: center;
+    }
+
+    .featured h3 {
+      font-family: ${(props) => props.theme.fontDisplay};
+      font-weight: 800;
+      font-size: clamp(2.25rem, 3.2vw, 3.75rem);
+      line-height: 0.95;
+    }
+
+    .featured .excerpt {
+      font-size: 1.125rem;
+    }
+  }
+
+  .skeleton {
+    display: grid;
+    gap: 1.25rem;
     animation: pulse 1.6s ease-in-out infinite;
+
+    @media ${desktopQuery} {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      column-gap: clamp(2.5rem, 5vw, 4.5rem);
+      align-items: center;
+    }
+  }
+
+  .skeleton .cover {
+    aspect-ratio: 1000 / 420;
+    background: ${(props) => props.theme.line};
+  }
+
+  .skeleton .lines {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .skeleton span {
+    height: 1.25rem;
+    background: ${(props) => props.theme.line};
+  }
+
+  .skeleton span:first-child {
+    width: 40%;
+    height: 0.875rem;
+  }
+
+  .skeleton span:last-child {
+    width: 75%;
   }
 
   @keyframes pulse {
@@ -89,6 +181,6 @@ export const BlogContainer = styled.section`
   }
 
   .all-posts {
-    margin-top: 1.5rem;
+    margin-top: 1.25rem;
   }
 `

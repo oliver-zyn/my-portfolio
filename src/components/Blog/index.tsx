@@ -11,6 +11,7 @@ interface DevToArticle {
   published_at: string
   reading_time_minutes: number
   url: string
+  cover_image: string | null
 }
 
 interface BlogPost {
@@ -20,6 +21,7 @@ interface BlogPost {
   date: string
   readTime: string
   link: string
+  cover: string | null
 }
 
 type Status = 'loading' | 'error' | 'ready'
@@ -40,6 +42,7 @@ function toBlogPost(article: DevToArticle): BlogPost {
     }),
     readTime: `${article.reading_time_minutes} min de leitura`,
     link: article.url,
+    cover: article.cover_image,
   }
 }
 
@@ -74,67 +77,106 @@ export function Blog() {
 
   return (
     <BlogContainer id="blog" aria-labelledby="blog-title">
-      <SectionHeader
-        id="blog-title"
-        title="Blog"
-        description="Textos que publico no dev.to."
-      />
+      <div className="inner">
+        <div className="head">
+          <SectionHeader
+            id="blog-title"
+            title="Blog"
+            description="Textos que publico no dev.to."
+          />
 
-      {status === 'loading' && (
-        <ul className="skeleton" aria-busy="true" aria-label="Carregando posts">
-          {[1, 2, 3].map((item) => (
-            <li key={item} />
-          ))}
-        </ul>
-      )}
-
-      {status === 'error' && (
-        <div className="message">
-          <p>
-            Os posts não carregaram. Tente de novo ou leia direto no dev.to.
-          </p>
-          <div className="message-actions">
-            <button type="button" onClick={() => loadPosts()}>
-              Tentar de novo
-            </button>
-            <a href={DEV_TO_PROFILE} target="_blank" rel="noopener noreferrer">
-              Abrir o dev.to
+          {status === 'ready' && posts.length > 0 && (
+            <a
+              className="all-posts"
+              href={DEV_TO_PROFILE}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Ver todos no dev.to
+              <ArrowUpRight size={16} aria-hidden />
+              <span className="sr-only"> (abre em nova aba)</span>
             </a>
-          </div>
+          )}
         </div>
-      )}
 
-      {status === 'ready' && posts.length === 0 && (
-        <p className="message">Nenhum post publicado ainda.</p>
-      )}
+        {status === 'loading' && (
+          <div
+            className="skeleton"
+            aria-busy="true"
+            aria-label="Carregando posts"
+          >
+            <div className="cover" />
+            <div className="lines">
+              <span />
+              <span />
+              <span />
+            </div>
+          </div>
+        )}
 
-      {status === 'ready' && posts.length > 0 && (
-        <>
+        {status === 'error' && (
+          <div className="message">
+            <p>
+              Os posts não carregaram. Tente de novo ou leia direto no dev.to.
+            </p>
+            <div className="message-actions">
+              <button type="button" onClick={() => loadPosts()}>
+                Tentar de novo
+              </button>
+              <a
+                href={DEV_TO_PROFILE}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Abrir o dev.to
+              </a>
+            </div>
+          </div>
+        )}
+
+        {status === 'ready' && posts.length === 0 && (
+          <p className="message">Nenhum post publicado ainda.</p>
+        )}
+
+        {/* O post mais recente ganha destaque; os outros entram numa grade embaixo. */}
+        {status === 'ready' && posts.length > 0 && (
           <ul className="posts">
-            {posts.map((post) => (
-              <li key={post.id}>
-                <a href={post.link} target="_blank" rel="noopener noreferrer">
-                  <span className="meta">
-                    {post.date}, {post.readTime}
-                  </span>
-                  <span className="title">{post.title}</span>
-                  <span className="excerpt">{post.excerpt}</span>
-                </a>
+            {posts.map((post, index) => (
+              <li
+                key={post.id}
+                className={index === 0 ? 'featured' : undefined}
+              >
+                <article>
+                  {post.cover && (
+                    <img
+                      src={post.cover}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
+                  <div className="body">
+                    <p className="meta">
+                      {post.date}, {post.readTime}
+                    </p>
+                    <h3>
+                      <a
+                        href={post.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {post.title}
+                        <span className="sr-only"> (abre em nova aba)</span>
+                      </a>
+                    </h3>
+                    <p className="excerpt">{post.excerpt}</p>
+                  </div>
+                </article>
               </li>
             ))}
           </ul>
-
-          <a
-            className="all-posts"
-            href={DEV_TO_PROFILE}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Ver todos no dev.to
-            <ArrowUpRight size={16} aria-hidden />
-          </a>
-        </>
-      )}
+        )}
+      </div>
     </BlogContainer>
   )
 }
