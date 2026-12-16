@@ -20,8 +20,7 @@ export const HeaderContainer = styled.header<{ $scrolled: boolean }>`
   position: fixed;
   inset: 0 0 auto;
   z-index: 100;
-  background: ${(props) =>
-    props.$scrolled ? 'rgba(12, 26, 36, 0.94)' : 'transparent'};
+  background: ${(props) => (props.$scrolled ? props.theme.bg : 'transparent')};
   border-bottom: 1px solid
     ${(props) => (props.$scrolled ? props.theme.line : 'transparent')};
   transition: background-color 0.2s ease, border-color 0.2s ease;
