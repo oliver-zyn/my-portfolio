@@ -17,6 +17,7 @@ export const darkTheme = {
   paperMuted: '#46606F',
   paperLine: '#C5D3DA',
 
-  fontDisplay: "'Big Shoulders Display', 'Arial Narrow', sans-serif",
+  fontDisplay:
+    "'Big Shoulders Display', 'Big Shoulders Fallback', 'Big Shoulders Fallback Roboto', sans-serif",
   fontBody: "'Archivo', system-ui, sans-serif",
 } as const

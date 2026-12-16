@@ -9,10 +9,32 @@ export const GlobalStyle = createGlobalStyle`
     box-sizing: border-box;
   }
 
+  /*
+    Reservas para a fonte dos títulos enquanto ela carrega (ou se não carregar). A Big Shoulders
+    é bem estreita e o nome da abertura ocupa a largura toda; reduzidas, Arial e Roboto ficam
+    com a mesma largura e o nome não vaza da tela.
+  */
+  @font-face {
+    font-family: 'Big Shoulders Fallback';
+    src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'),
+      local('LiberationSans-Bold');
+    font-weight: 700 800;
+    size-adjust: 66%;
+  }
+
+  @font-face {
+    font-family: 'Big Shoulders Fallback Roboto';
+    src: local('Roboto Bold'), local('Roboto-Bold');
+    font-weight: 700 800;
+    size-adjust: 79%;
+  }
+
   :root {
     --gutter: clamp(1.25rem, 4.5vw, 6rem);
     --content-max: 1800px;
     --header-height: 4rem;
+    /* Grão sutil, usado como fundo para as faixas escuras não ficarem chapadas. */
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.168 0 0 0 -0.063'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   html {
@@ -24,24 +46,13 @@ export const GlobalStyle = createGlobalStyle`
   }
 
   body {
-    background: ${(props) => props.theme.bg};
+    background: var(--grain), ${(props) => props.theme.bg};
     color: ${(props) => props.theme.text};
     font-family: ${(props) => props.theme.fontBody};
     font-size: 1rem;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
-  }
-
-  /* Grão sutil por cima da página toda, para o fundo não ficar chapado. */
-  body::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 300;
-    pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.4 0 0 0 -0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    opacity: 0.07;
   }
 
   input,

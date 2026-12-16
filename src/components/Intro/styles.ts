@@ -36,9 +36,8 @@ export const IntroContainer = styled.section`
     color: ${(props) => props.theme.text};
 
     @media ${desktopQuery} {
-      font-size: 22cqi;
+      font-size: 21.8cqi;
       line-height: 0.84;
-      white-space: nowrap;
     }
   }
 
@@ -163,6 +162,7 @@ export const IntroContainer = styled.section`
     font-weight: 800;
     font-size: clamp(0.8125rem, 3.9vw, 0.9375rem);
     line-height: 1;
+    overflow-wrap: anywhere;
 
     @media ${desktopQuery} {
       font-size: clamp(1.125rem, 1.45vw, 1.75rem);
