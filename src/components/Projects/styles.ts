@@ -1,8 +1,10 @@
 import { styled } from 'styled-components'
 import { desktopQuery } from '../../styles/breakpoints'
+import { container, sectionSpacing } from '../../styles/layout'
 
 export const ProjectsSection = styled.section`
-  padding: 1.5rem 0 6rem;
+  ${container}
+  ${sectionSpacing}
 `
 
 export const Layout = styled.div`
@@ -155,7 +157,7 @@ export const Row = styled.li`
     padding: 0.875rem 0;
 
     .name {
-      font-size: clamp(3rem, 4.6vw, 4.5rem);
+      font-size: clamp(3rem, 4.6vw, 6rem);
     }
 
     .caret {
@@ -217,7 +219,7 @@ export const Preview = styled.div`
   @media ${desktopQuery} {
     display: block;
     position: sticky;
-    top: 6rem;
+    top: calc(var(--header-height) + 2rem);
   }
 
   .frame {
