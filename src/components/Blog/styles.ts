@@ -1,216 +1,94 @@
-import { styled, keyframes } from 'styled-components'
-
-const shimmer = keyframes`
-  0% { background-position: -400px 0; }
-  100% { background-position: 400px 0; }
-`
+import { styled } from 'styled-components'
 
 export const BlogContainer = styled.section`
-  width: 100%;
-  margin-top: 7rem;
-`
+  padding: 2rem 0 6rem;
 
-export const BlogGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-  gap: 2rem;
-  margin-top: 3rem;
-  align-items: stretch;
-`
-
-export const BlogCard = styled.article`
-  background: rgba(24, 24, 26, 0.4);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(66, 211, 255, 0.2);
-  border-radius: 16px;
-  padding: 1.5rem;
-  transition: all 0.3s ease;
-  cursor: pointer;
-  height: 100%;
-  min-height: 280px;
-  max-width: 530px;
-  display: flex;
-  flex-direction: column;
-
-  &:hover {
-    border-color: ${(props) => props.theme['light-blue']};
-    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4),
-      0 0 0 1px rgba(66, 211, 255, 0.3) inset, 0 0 40px rgba(66, 211, 255, 0.15);
-    transform: translateY(-8px);
+  .posts,
+  .skeleton {
+    list-style: none;
+    border-bottom: 1px solid ${(props) => props.theme.line};
   }
 
-  .blog-header {
-    margin-bottom: 1rem;
+  .posts li {
+    border-top: 1px solid ${(props) => props.theme.line};
   }
 
-  .blog-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.8rem;
-    color: ${(props) => props.theme['gray-100']};
-    opacity: 0.8;
-
-    .date {
-      color: ${(props) => props.theme['light-blue']};
-      font-weight: 500;
-    }
-
-    .read-time {
-      font-style: italic;
-    }
-  }
-
-  .blog-content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-
-    h3 {
-      font-size: 1.25rem;
-      margin-bottom: 1rem;
-      color: ${(props) => props.theme['text-base']};
-      line-height: 1.4;
-      font-weight: 600;
-      min-height: 3.2rem;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    p {
-      color: ${(props) => props.theme['gray-100']};
-      line-height: 1.6;
-      margin-bottom: 1.5rem;
-      font-size: 0.9rem;
-      flex: 1;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .blog-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.5rem;
-      min-height: 2rem;
-
-      span {
-        background: rgba(66, 211, 255, 0.1);
-        border: 1px solid rgba(66, 211, 255, 0.3);
-        border-radius: 12px;
-        padding: 0.3rem 0.7rem;
-        font-size: 0.7rem;
-        font-weight: 500;
-        color: ${(props) => props.theme['light-blue']};
-        transition: all 0.3s ease;
-        height: fit-content;
-
-        &:hover {
-          background: rgba(66, 211, 255, 0.2);
-          border-color: ${(props) => props.theme['light-blue']};
-        }
-      }
-    }
-
-    .read-more {
-      display: inline-flex;
-      align-items: center;
-      color: ${(props) => props.theme['light-blue']};
-      font-weight: 600;
-      font-size: 0.9rem;
-      text-decoration: none;
-      transition: all 0.3s ease;
-      margin-top: auto;
-
-      &:hover {
-        color: ${(props) => props.theme['text-base']};
-      }
-    }
-  }
-
-  @media (max-width: 768px) {
-    min-height: 320px;
-
-    .blog-meta {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.5rem;
-    }
-  }
-`
-
-export const BlogLoading = styled.div`
-  margin-top: 3rem;
-
-  .loading-grid {
+  .posts a {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-    gap: 2rem;
+    gap: 0.375rem;
+    padding: 1.25rem 0;
   }
 
-  .skeleton-card {
-    background: rgba(24, 24, 26, 0.4);
-    border: 1px solid rgba(66, 211, 255, 0.1);
-    border-radius: 16px;
-    padding: 1.5rem;
-    min-height: 280px;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
+  .meta {
+    font-size: 0.875rem;
+    color: ${(props) => props.theme.muted};
   }
 
-  .skeleton-line {
-    height: 16px;
-    border-radius: 8px;
+  .title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.3;
+    transition: color 0.2s ease;
+  }
+
+  .posts a:hover .title {
+    color: ${(props) => props.theme.accent};
+  }
+
+  .excerpt {
+    max-width: 70ch;
+    color: ${(props) => props.theme.muted};
+  }
+
+  .skeleton li {
+    height: 7.25rem;
+    border-top: 1px solid ${(props) => props.theme.line};
     background: linear-gradient(
-      90deg,
-      rgba(66, 211, 255, 0.05) 25%,
-      rgba(66, 211, 255, 0.1) 50%,
-      rgba(66, 211, 255, 0.05) 75%
-    );
-    background-size: 400px 100%;
-    animation: ${shimmer} 1.5s infinite linear;
-
-    &.short {
-      width: 40%;
-    }
-
-    &.medium {
-      width: 60%;
-    }
-  }
-`
-
-export const BlogError = styled.div`
-  margin-top: 3rem;
-  text-align: center;
-  padding: 3rem 1.5rem;
-  background: rgba(24, 24, 26, 0.4);
-  border: 1px solid rgba(66, 211, 255, 0.1);
-  border-radius: 16px;
-
-  p {
-    color: ${(props) => props.theme['gray-100']};
-    font-size: 1rem;
-    margin-bottom: 1.5rem;
+        ${(props) => props.theme.surface},
+        ${(props) => props.theme.surface}
+      )
+      0 1.25rem / 60% 1.25rem no-repeat;
+    animation: pulse 1.6s ease-in-out infinite;
   }
 
-  button {
-    background: transparent;
-    border: 1px solid ${(props) => props.theme['light-blue']};
-    color: ${(props) => props.theme['light-blue']};
-    padding: 0.6rem 1.5rem;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    cursor: pointer;
-    transition: all 0.3s ease;
+  @keyframes pulse {
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  .message {
+    max-width: 60ch;
+    color: ${(props) => props.theme.muted};
+  }
+
+  .message-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    margin-top: 1rem;
+  }
+
+  .message-actions button,
+  .message-actions a,
+  .all-posts {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0;
+    font-weight: 600;
+    color: ${(props) => props.theme.text};
+    text-decoration: underline;
+    text-decoration-color: ${(props) => props.theme.accent};
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
 
     &:hover {
-      background: rgba(66, 211, 255, 0.1);
+      color: ${(props) => props.theme.accent};
     }
+  }
+
+  .all-posts {
+    margin-top: 1.5rem;
   }
 `

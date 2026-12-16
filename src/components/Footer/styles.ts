@@ -1,46 +1,27 @@
 import { styled } from 'styled-components'
 
-export const FooterContainer = styled.section`
-  width: 100%;
-  margin-top: 10rem;
+export const FooterContainer = styled.footer`
+  border-top: 1px solid ${(props) => props.theme.line};
 
-  border-top: 1px solid ${(props) => props.theme['gray-100']};
-
-  & > div {
+  .inner {
     display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
     align-items: center;
-    padding: 1.1rem 0;
-
-    h3 {
-      padding-bottom: 0.5rem;
-    }
-
-    p {
-      font-size: 0.8rem;
-      color: ${(props) => props.theme['gray-100']};
-    }
-
-    @media (max-width: 480px) {
-      h3 {
-        font-size: 0.9rem;
-      }
-
-      p {
-        font-size: 0.7rem;
-      }
-    }
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem clamp(1.25rem, 4vw, 3rem);
+    font-size: 0.875rem;
+    color: ${(props) => props.theme.muted};
   }
-`
 
-export const Logo = styled.div`
-  color: ${(props) => props.theme['light-blue']};
-  font-family: 'Roboto Mono', monospace;
-  font-size: 1.05rem;
-  text-shadow: 0px 0px 16px rgba(66, 211, 255, 0.25);
-  white-space: nowrap;
+  a {
+    padding: 0.5rem 0;
+    transition: color 0.2s ease;
 
-  @media (max-width: 480px) {
-    font-size: 0.9rem;
+    &:hover {
+      color: ${(props) => props.theme.text};
+    }
   }
 `

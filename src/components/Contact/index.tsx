@@ -1,218 +1,87 @@
-import {
-  BodyContact,
-  ContactContainer,
-  StatusMessage,
-  FormProgressBar,
-  FormProgress,
-  InputWrapper,
-} from './styles'
-import { Reveal } from '../Reveal'
-import { TitleSection } from '../TitleSection'
-import { useState, useEffect, useCallback, FormEvent } from 'react'
-import { motion } from 'framer-motion'
-import { Check, X, Envelope } from 'phosphor-react'
+import { FormEvent, useState } from 'react'
+import { SectionHeader } from '../SectionHeader'
+import { SocialLinks } from '../SocialLinks'
+import { ContactContainer } from './styles'
 
-interface FormStatus {
-  type: 'success' | 'error' | null
-  message: string
-}
-
-interface FormData {
-  name: string
-  email: string
-  message: string
-}
+type FormStatus =
+  | { type: 'idle' }
+  | { type: 'success' | 'error'; message: string }
 
 export function Contact() {
-  const titleContactArray = [
-    'C',
-    'o',
-    'n',
-    't',
-    'a',
-    't',
-    'e',
-    '-',
-    'm',
-    'e',
-    '!',
-  ]
-
   const [isSubmitting, setIsSubmitting] = useState(false)
-  const [formStatus, setFormStatus] = useState<FormStatus>({
-    type: null,
-    message: '',
-  })
-  const [formData, setFormData] = useState<FormData>({
-    name: '',
-    email: '',
-    message: '',
-  })
-  const [formProgress, setFormProgress] = useState(0)
+  const [status, setStatus] = useState<FormStatus>({ type: 'idle' })
 
-  const validateEmail = (email: string) => {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-  }
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const form = event.currentTarget
 
-  const calculateProgress = useCallback(() => {
-    let progress = 0
-    if (formData.name.length > 2) progress += 33
-    if (validateEmail(formData.email)) progress += 33
-    if (formData.message.length > 10) progress += 34
-    return progress
-  }, [formData])
-
-  useEffect(() => {
-    setFormProgress(calculateProgress())
-  }, [calculateProgress])
-
-  const handleInputChange = (field: keyof FormData, value: string) => {
-    setFormData((prev) => ({ ...prev, [field]: value }))
-  }
-
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
     setIsSubmitting(true)
-    setFormStatus({ type: null, message: '' })
-
-    const form = e.currentTarget
-    const formDataToSend = new FormData(form)
+    setStatus({ type: 'idle' })
 
     try {
-      const response = await fetch(import.meta.env.VITE_FORM_SPREE_URL!, {
-        method: 'POST',
-        body: formDataToSend,
-        headers: {
-          Accept: 'application/json',
-        },
-      })
+      const formSpreeUrl = import.meta.env.VITE_FORM_SPREE_URL
+      if (!formSpreeUrl) throw new Error('VITE_FORM_SPREE_URL não configurada')
 
-      if (response.ok) {
-        setFormStatus({
-          type: 'success',
-          message:
-            'Mensagem enviada com sucesso! Entrarei em contato em breve.',
-        })
-        setFormData({ name: '', email: '', message: '' })
-        form.reset()
-      } else {
-        throw new Error('Erro no servidor')
-      }
+      const response = await fetch(formSpreeUrl, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      })
+      if (!response.ok)
+        throw new Error(`Formspree respondeu ${response.status}`)
+
+      form.reset()
+      setStatus({
+        type: 'success',
+        message: 'Mensagem enviada. Respondo assim que puder.',
+      })
     } catch (error) {
-      setFormStatus({
+      console.error('Erro ao enviar a mensagem:', error)
+      setStatus({
         type: 'error',
         message:
-          'Erro ao enviar mensagem. Tente novamente ou entre em contato pelo LinkedIn.',
+          'A mensagem não foi enviada. Tente de novo ou me chame no LinkedIn.',
       })
     } finally {
       setIsSubmitting(false)
     }
   }
 
-  const getInputIcon = (field: keyof FormData) => {
-    const value = formData[field]
-
-    if (field === 'name' && value.length > 2)
-      return <Check className="input-icon valid" size={20} />
-    if (field === 'email' && validateEmail(value))
-      return <Check className="input-icon valid" size={20} />
-    if (field === 'message' && value.length > 10)
-      return <Check className="input-icon valid" size={20} />
-
-    if (field === 'name' && value.length > 0 && value.length <= 2)
-      return <X className="input-icon invalid" size={20} />
-    if (field === 'email' && value.length > 0 && !validateEmail(value))
-      return <X className="input-icon invalid" size={20} />
-    if (field === 'message' && value.length > 0 && value.length <= 10)
-      return <X className="input-icon invalid" size={20} />
-
-    return null
-  }
-
   return (
-    <Reveal>
-      <ContactContainer id="contact">
-        <TitleSection
-          subtitle="Contatos"
-          titleLetterArray={titleContactArray}
+    <ContactContainer id="contact" aria-labelledby="contact-title">
+      <div className="intro">
+        <SectionHeader
+          id="contact-title"
+          title="Contato"
+          description="Quer conversar sobre um projeto, uma vaga ou uma ideia? Mande uma mensagem pelo formulário ou me chame nas redes."
         />
-        <BodyContact>
-          <motion.form
-            onSubmit={handleSubmit}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-          >
-            <FormProgressBar>
-              <FormProgress $progress={formProgress} />
-            </FormProgressBar>
+        <SocialLinks />
+      </div>
 
-            <InputWrapper>
-              <input
-                type="text"
-                name="name"
-                placeholder="Nome"
-                required
-                value={formData.name}
-                onChange={(e) => handleInputChange('name', e.target.value)}
-              />
-              {getInputIcon('name')}
-            </InputWrapper>
+      <form onSubmit={handleSubmit}>
+        <label>
+          Nome
+          <input type="text" name="name" autoComplete="name" required />
+        </label>
 
-            <InputWrapper>
-              <input
-                type="email"
-                name="email"
-                placeholder="Email"
-                required
-                value={formData.email}
-                onChange={(e) => handleInputChange('email', e.target.value)}
-              />
-              {getInputIcon('email')}
-            </InputWrapper>
+        <label>
+          E-mail
+          <input type="email" name="email" autoComplete="email" required />
+        </label>
 
-            <InputWrapper>
-              <textarea
-                name="message"
-                placeholder="Mensagem"
-                maxLength={500}
-                required
-                value={formData.message}
-                onChange={(e) => handleInputChange('message', e.target.value)}
-                rows={6}
-              />
-              {getInputIcon('message')}
-            </InputWrapper>
+        <label>
+          Mensagem
+          <textarea name="message" rows={6} maxLength={500} required />
+        </label>
 
-            {formStatus.type && (
-              <StatusMessage type={formStatus.type}>
-                {formStatus.message}
-              </StatusMessage>
-            )}
+        <p className="status" role="status" data-type={status.type}>
+          {status.type !== 'idle' && status.message}
+        </p>
 
-            <motion.button
-              type="submit"
-              disabled={isSubmitting || formProgress < 100}
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.98 }}
-              transition={{ type: 'spring', stiffness: 400, damping: 17 }}
-            >
-              {isSubmitting ? (
-                <>
-                  <span className="spinner" />
-                  Enviando...
-                </>
-              ) : (
-                <>
-                  <Envelope size={18} />
-                  Enviar mensagem
-                </>
-              )}
-            </motion.button>
-          </motion.form>
-        </BodyContact>
-      </ContactContainer>
-    </Reveal>
+        <button type="submit" disabled={isSubmitting}>
+          {isSubmitting ? 'Enviando...' : 'Enviar mensagem'}
+        </button>
+      </form>
+    </ContactContainer>
   )
 }

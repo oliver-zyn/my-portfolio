@@ -1,17 +1,13 @@
-import { FooterContainer, Logo } from './styles'
+import { FooterContainer } from './styles'
 
 export function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
     <FooterContainer>
-      <div>
-        <span>
-          <h3>Oliver Mayer</h3>
-          <p>Copyright © {currentYear}. Todos os direitos reservados</p>
-        </span>
-
-        <Logo>{'{ oliver }'}</Logo>
+      <div className="inner">
+        <p>© {currentYear} Oliver Mayer</p>
+        <a href="#top">Voltar ao início</a>
       </div>
     </FooterContainer>
   )
