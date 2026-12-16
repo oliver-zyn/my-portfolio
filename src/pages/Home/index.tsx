@@ -8,7 +8,7 @@ import { Contact } from '../../components/Contact'
 import { Footer } from '../../components/Footer'
 import { getIntroVariant } from '../../utils/introVariant'
 
-// Temporário, para a revisão local: a versão da abertura vem de ?intro=a|b|c.
+// Temporário, para a revisão local: a versão da abertura vem de ?intro=indice|camadas.
 const introVariant = getIntroVariant()
 
 export function Home() {
@@ -17,8 +17,8 @@ export function Home() {
       <Header />
       <HomeContainer id="conteudo" tabIndex={-1}>
         <Intro variant={introVariant} />
-        <Projects compactTop={introVariant === 'a'} />
-        <About showPhoto={introVariant !== 'c'} />
+        <Projects />
+        <About showPhoto={introVariant !== 'camadas'} />
         <Blog />
         <Contact />
       </HomeContainer>

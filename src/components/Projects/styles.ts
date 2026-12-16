@@ -2,33 +2,9 @@ import { styled } from 'styled-components'
 import { desktopQuery } from '../../styles/breakpoints'
 import { container, sectionSpacing } from '../../styles/layout'
 
-export const ProjectsSection = styled.section<{ $compactTop: boolean }>`
+export const ProjectsSection = styled.section`
   ${container}
   ${sectionSpacing}
-
-  /* Com a abertura compacta, o título da seção fica menor, numa linha com a descrição. */
-  ${(props) =>
-    props.$compactTop &&
-    `
-      padding-top: clamp(2.5rem, 6vh, 4rem);
-
-      > header {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        gap: 0.25rem 1.5rem;
-        margin-bottom: 1.5rem;
-      }
-
-      > header h2 {
-        font-size: clamp(2rem, 3vw, 3rem);
-      }
-
-      > header p {
-        max-width: none;
-        margin-top: 0;
-      }
-    `}
 `
 
 export const Layout = styled.div`

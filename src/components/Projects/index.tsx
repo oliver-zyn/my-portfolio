@@ -26,12 +26,7 @@ function projectColor(color: string) {
   return { '--project-color': color } as CSSProperties
 }
 
-interface ProjectsProps {
-  // Com a abertura compacta, a seção sobe para a lista aparecer na primeira tela.
-  compactTop?: boolean
-}
-
-export function Projects({ compactTop = false }: ProjectsProps) {
+export function Projects() {
   const isDesktop = useMediaQuery(desktopQuery)
   const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
   const [activeIndex, setActiveIndex] = useState<number | null>(0)
@@ -86,11 +81,7 @@ export function Projects({ compactTop = false }: ProjectsProps) {
   const previewProject = projects[previewIndex]
 
   return (
-    <ProjectsSection
-      id="projects"
-      aria-labelledby="projects-title"
-      $compactTop={compactTop}
-    >
+    <ProjectsSection id="projects" aria-labelledby="projects-title">
       <SectionHeader
         id="projects-title"
         title="Projetos"
