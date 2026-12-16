@@ -1,6 +1,7 @@
 import { styled } from 'styled-components'
 import { desktopQuery } from '../../styles/breakpoints'
-import { container, sectionSpacing } from '../../styles/layout'
+import { container, sectionSpacing, splitColumns } from '../../styles/layout'
+import { label } from '../../styles/typography'
 
 // A única faixa clara da página.
 export const AboutContainer = styled.section`
@@ -10,6 +11,27 @@ export const AboutContainer = styled.section`
   .inner {
     ${container}
     ${sectionSpacing}
+  }
+
+  /* O subtítulo do cabeçalho, no tom escuro da faixa clara. */
+  header p {
+    color: ${(props) => props.theme.paperMuted};
+  }
+
+  .columns {
+    display: grid;
+    gap: 3rem;
+
+    @media ${desktopQuery} {
+      ${splitColumns}
+      align-items: start;
+    }
+  }
+
+  /* O texto começa numa linha fina, como os grupos da stack ao lado. */
+  .columns > div:first-child {
+    padding-top: 1rem;
+    border-top: 1px solid ${(props) => props.theme.paperLine};
   }
 
   .lead {
@@ -26,16 +48,10 @@ export const AboutContainer = styled.section`
     color: ${(props) => props.theme.paperMuted};
   }
 
-  /* A stack em tipo grande, como os nomes dos projetos; os dois grupos lado a lado no desktop. */
+  /* A stack em tipo grande, como os nomes dos projetos; os dois grupos empilhados. */
   .stack {
     display: grid;
     gap: 2rem;
-    margin-top: clamp(2.5rem, 5vw, 4.5rem);
-
-    @media ${desktopQuery} {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: clamp(2.5rem, 5vw, 4.5rem);
-    }
   }
 
   .stack div {
@@ -47,17 +63,14 @@ export const AboutContainer = styled.section`
     border-top: 1px solid ${(props) => props.theme.paperLine};
     font-family: ${(props) => props.theme.fontDisplay};
     font-weight: 700;
-    font-size: clamp(2rem, 3vw, 3.25rem);
+    font-size: clamp(2rem, 2.8vw, 3.25rem);
     line-height: 1.05;
   }
 
   dt {
+    ${label}
     flex-basis: 100%;
     margin-bottom: 0.5rem;
-    font-family: ${(props) => props.theme.fontBody};
-    font-size: 0.875rem;
-    font-weight: 600;
-    line-height: 1.4;
     color: ${(props) => props.theme.paperMuted};
   }
 `
