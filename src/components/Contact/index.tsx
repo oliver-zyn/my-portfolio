@@ -51,8 +51,8 @@ export function Contact() {
       <div className="intro">
         <h2 id="contact-title">Vamos conversar</h2>
         <p className="lead">
-          Conte sobre o projeto ou a vaga. Mande uma mensagem pelo formulário ou
-          me chame nas redes.
+          Conte sobre o seu projeto. Mande uma mensagem pelo formulário ou me
+          chame nas redes.
         </p>
         <SocialLinks />
       </div>
