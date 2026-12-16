@@ -55,6 +55,20 @@ export const HeaderContainer = styled.header<{ $scrolled: boolean }>`
       color: ${(props) => props.theme.text};
     }
   }
+
+  @media (max-width: 399.98px) {
+    .inner {
+      gap: 0.75rem;
+    }
+
+    ul {
+      gap: 0.75rem;
+    }
+
+    nav a {
+      font-size: 0.875rem;
+    }
+  }
 `
 
 export const Logo = styled.a`
@@ -67,5 +81,9 @@ export const Logo = styled.a`
 
   span {
     color: ${(props) => props.theme.accent};
+  }
+
+  @media (max-width: 399.98px) {
+    font-size: 1.25rem;
   }
 `
