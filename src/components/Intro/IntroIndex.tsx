@@ -1,10 +1,15 @@
 import { CSSProperties, useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 
-import { fetchDevToArticles } from '../../utils/devTo'
+import {
+  DEV_TO_PAGE_SIZE,
+  DevToArticle,
+  fetchDevToArticles,
+  onDevToArticles,
+} from '../../utils/devTo'
 import { projects } from '../../utils/projectsData'
 import { SocialLinks } from '../SocialLinks'
-import { fadeUp, rise } from './motion'
+import { rise } from './motion'
 import { IndexIntro } from './styles'
 
 const YEARS_OF_EXPERIENCE = 5
@@ -22,17 +27,22 @@ const projectsLeader = `linear-gradient(90deg, ${projects
   })
   .join(', ')})`
 
-// Mesma requisição do Blog: o número de posts aparece quando ela responde.
+// Mesma requisição do Blog: o número de posts aparece quando ela responde,
+// inclusive depois de uma nova tentativa feita pelo Blog.
 function usePostCount() {
   const [count, setCount] = useState<number | null>(null)
 
   useEffect(() => {
     let current = true
-    fetchDevToArticles()
-      .then((articles) => current && setCount(articles.length))
-      .catch(() => undefined)
+    const update = (articles: DevToArticle[]) => {
+      if (current) setCount(articles.length)
+    }
+    const unsubscribe = onDevToArticles(update)
+    fetchDevToArticles().then(update, () => undefined)
+
     return () => {
       current = false
+      unsubscribe()
     }
   }, [])
 
@@ -52,6 +62,9 @@ interface Entry {
 // Versão "índice": a abertura é um sumário do site, como o de um livro.
 export function IntroIndex() {
   const postCount = usePostCount()
+  const postUnit = postCount === 1 ? 'post' : 'posts'
+  // A API devolve uma página só; com ela cheia, o total pode ser maior.
+  const pageIsFull = postCount !== null && postCount >= DEV_TO_PAGE_SIZE
 
   const entries: Entry[] = [
     {
@@ -74,9 +87,12 @@ export function IntroIndex() {
       spoken:
         postCount === null
           ? 'Blog'
-          : `Blog, ${postCount} ${postCount === 1 ? 'post' : 'posts'}`,
-      count: postCount === null ? undefined : twoDigits(postCount),
-      unit: postCount === 1 ? 'post' : 'posts',
+          : `Blog, ${postCount} ${postUnit}${pageIsFull ? ' ou mais' : ''}`,
+      count:
+        postCount === null
+          ? undefined
+          : `${twoDigits(postCount)}${pageIsFull ? '+' : ''}`,
+      unit: postCount === null ? undefined : postUnit,
     },
     {
       href: '#contact',
@@ -93,11 +109,11 @@ export function IntroIndex() {
         <p className="role">Desenvolvedor fullstack</p>
       </motion.div>
 
-      <motion.div className="aside" {...fadeUp(0.2)}>
+      <motion.div className="aside" {...rise(0.2)}>
         <p>
-          Há 5 anos construo sistemas em .NET e C# na Sponte, hoje parte do
-          grupo TOTVS. Nos projetos pessoais, uso TypeScript, React, Next.js e
-          Node.
+          Há {YEARS_OF_EXPERIENCE} anos construo sistemas em .NET e C# na
+          Sponte, hoje parte do grupo TOTVS. Nos projetos pessoais, uso
+          TypeScript, React, Next.js e Node.
         </p>
         <div className="cta">
           <a className="primary" href="#contact">
@@ -110,7 +126,7 @@ export function IntroIndex() {
       <nav className="index" aria-label="Sumário">
         <ol>
           {entries.map((entry, index) => (
-            <motion.li key={entry.href} {...fadeUp(0.3 + index * 0.06)}>
+            <motion.li key={entry.href} {...rise(0.3 + index * 0.06)}>
               <a href={entry.href} aria-label={entry.spoken}>
                 <span className="label">{entry.label}</span>
                 <span

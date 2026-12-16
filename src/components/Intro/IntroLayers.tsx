@@ -27,7 +27,7 @@ export function IntroLayers() {
             alt="Oliver Mayer, de óculos e moletom preto"
             width={696}
             height={823}
-            {...fadeUp(0.1)}
+            {...rise(0.1)}
           />
 
           <motion.div className="text" {...rise(0.25)}>
