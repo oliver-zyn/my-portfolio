@@ -2,7 +2,12 @@
 // As imagens ficam em public/projects e são servidas pelo próprio site.
 // `color` é a cor do projeto, tirada do print e clareada para ter contraste sobre o fundo do site.
 
-export type ProjectCategory = 'Projeto pessoal' | 'Cliente' | 'TCC' | 'Estudo'
+export type ProjectCategory =
+  | 'Projeto pessoal'
+  | 'Projeto em equipe'
+  | 'Cliente'
+  | 'TCC'
+  | 'Estudo'
 
 export interface Project {
   slug: string
@@ -32,6 +37,20 @@ export const projects: Project[] = [
       'Setupscape: quarto 3D à noite em luz vermelha, com mesa, monitor ultrawide, gabinete com ventoinhas e cadeira gamer',
     color: '#FF5A5F',
     codeUrl: 'https://github.com/oliver-zyn/setupscape',
+  },
+  {
+    slug: 'geocoleta',
+    title: 'GeoColeta',
+    description:
+      'Sistema de gestão da coleta de lixo urbana: o motorista registra o trajeto pelo app, e o painel web mostra no mapa as rotas e os incidentes. Projeto em equipe na UTFPR, em que fui o dev principal do painel e contribuí com a API.',
+    category: 'Projeto em equipe',
+    year: 2025,
+    stack: ['React', 'TypeScript', 'Leaflet', 'Tailwind CSS', 'Spring Boot'],
+    imgUrl: '/projects/geocoleta.webp',
+    imgAlt:
+      'GeoColeta: dashboard escuro com os números de trajetos do período, o mapa com a rota do caminhão em verde e os incidentes, e o resumo da última rota',
+    color: '#3370FF',
+    codeUrl: 'https://github.com/projetorotasoficina/rotas-web',
   },
   {
     slug: 'synapse',
