@@ -43,6 +43,7 @@ export const projects: Project[] = [
       'Setupscape: editor com o cartão do monitor aberto nas opções de formato, tamanho e cor, ao lado do quarto 3D à noite em luz vermelha, com mesa, monitor ultrawide curvo, gabinete de vidro e cadeira gamer',
     color: '#FF5A5F',
     codeUrl: 'https://github.com/oliver-zyn/setupscape',
+    demoUrl: 'https://setupscape.oliverzyn.com',
   },
   {
     slug: 'geocoleta',
@@ -114,6 +115,7 @@ export const projects: Project[] = [
       'Trackdle: tela do jogo no celular, com a capa borrada, o player e as tentativas',
     color: '#EBA12A',
     codeUrl: 'https://github.com/oliver-zyn/trackdle',
+    demoUrl: 'https://trackdle.com.br',
   },
   {
     slug: 'skal',
