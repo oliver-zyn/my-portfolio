@@ -28,10 +28,16 @@ export const projects: Project[] = [
     slug: 'setupscape',
     title: 'Setupscape',
     description:
-      'Monte o setup dos sonhos num quarto 3D: escolha as peças de um catálogo real, veja tudo na mesa de dia ou de noite e compartilhe por link ou imagem.',
+      'Monte o setup dos sonhos num quarto 3D: escolha cada peça por formato, tamanho, estilo e cor, veja o quarto de dia ou de noite e compartilhe por link ou imagem.',
     category: 'Projeto pessoal',
     year: 2026,
-    stack: ['Next.js', 'React Three Fiber', 'TypeScript', 'Zustand'],
+    stack: [
+      'Next.js',
+      'React Three Fiber',
+      'TypeScript',
+      'Zustand',
+      'PostgreSQL',
+    ],
     imgUrl: '/projects/setupscape.webp',
     imgAlt:
       'Setupscape: editor com o cartão do monitor aberto nas opções de formato, tamanho e cor, ao lado do quarto 3D à noite em luz vermelha, com mesa, monitor ultrawide curvo, gabinete de vidro e cadeira gamer',
