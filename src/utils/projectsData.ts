@@ -34,7 +34,7 @@ export const projects: Project[] = [
     stack: ['Next.js', 'React Three Fiber', 'TypeScript', 'Zustand'],
     imgUrl: '/projects/setupscape.webp',
     imgAlt:
-      'Setupscape: quarto 3D à noite em luz vermelha, com mesa, monitor ultrawide, gabinete com ventoinhas e cadeira gamer',
+      'Setupscape: editor com o cartão do monitor aberto nas opções de formato, tamanho e cor, ao lado do quarto 3D à noite em luz vermelha, com mesa, monitor ultrawide curvo, gabinete de vidro e cadeira gamer',
     color: '#FF5A5F',
     codeUrl: 'https://github.com/oliver-zyn/setupscape',
   },
