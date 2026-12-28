@@ -7,7 +7,6 @@ export type ProjectCategory =
   | 'Projeto em equipe'
   | 'Cliente'
   | 'TCC'
-  | 'Estudo'
 
 export interface Project {
   slug: string
@@ -44,6 +43,36 @@ export const projects: Project[] = [
     color: '#FF5A5F',
     codeUrl: 'https://github.com/oliver-zyn/setupscape',
     demoUrl: 'https://setupscape.oliverzyn.com',
+  },
+  {
+    slug: 'retake',
+    title: 'Retake',
+    description:
+      'Analisa as partidas ranqueadas de Valorant de um jogador e diz o que mudar primeiro, com a prova de cada ponto. A análise é própria, em C#, e separa defeito de acaso.',
+    category: 'Projeto pessoal',
+    year: 2026,
+    stack: ['C#', '.NET 10', 'React', 'TypeScript', 'Docker'],
+    imgUrl: '/projects/retake.webp',
+    imgAlt:
+      'Retake: relatório de um jogador de exemplo, com o conselho principal de aquecer antes da primeira partida, os três jogos da última sessão e os pontos para olhar depois',
+    color: '#FF7AC6',
+    codeUrl: 'https://github.com/oliver-zyn/retake',
+    demoUrl: 'https://retake.oliverzyn.com',
+  },
+  {
+    slug: 'quale',
+    title: 'Qualé',
+    description:
+      'Acha os efeitos sonoros usados em um vídeo e diz o nome de cada um. A busca roda toda no navegador: o vídeo não sai do computador.',
+    category: 'Projeto pessoal',
+    year: 2026,
+    stack: ['React', 'TypeScript', 'WebAssembly', 'Web Workers', 'Vite'],
+    imgUrl: '/projects/quale.webp',
+    imgAlt:
+      'Qualé: página inicial escura com a pergunta "Qual é o nome daquele som?", as ondas de efeitos sonoros conhecidos e o botão dourado para escolher um vídeo',
+    color: '#6FDC8C',
+    codeUrl: 'https://github.com/oliver-zyn/quale',
+    demoUrl: 'https://quale.oliverzyn.com',
   },
   {
     slug: 'geocoleta',
@@ -88,21 +117,6 @@ export const projects: Project[] = [
     demoUrl: 'https://data-defender.netlify.app',
   },
   {
-    slug: 'aureus-agency',
-    title: 'Aureus Agency',
-    description:
-      'Landing page da agência de marketing digital Aureus: apresenta a agência, os serviços e os canais de contato.',
-    category: 'Cliente',
-    year: 2024,
-    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'shadcn/ui'],
-    imgUrl: '/projects/aureus-agency.webp',
-    imgAlt:
-      'Aureus Agency: página roxa com a chamada "Decole sua presença digital" e a ilustração de um foguete',
-    color: '#F2C465',
-    codeUrl: 'https://github.com/oliver-zyn/aureus-agency-v2',
-    demoUrl: 'https://aureus-agency-v2.vercel.app',
-  },
-  {
     slug: 'trackdle',
     title: 'Trackdle',
     description:
@@ -118,33 +132,18 @@ export const projects: Project[] = [
     demoUrl: 'https://trackdle.com.br',
   },
   {
-    slug: 'skal',
-    title: 'Skål',
+    slug: 'aureus-agency',
+    title: 'Aureus Agency',
     description:
-      'Landing page para divulgar o Skål, projeto de venda e controle de ingressos tokenizados.',
-    category: 'Estudo',
-    year: 2022,
-    stack: ['React', 'TypeScript', 'Vite'],
-    imgUrl: '/projects/skal.webp',
+      'Landing page da agência de marketing digital Aureus: apresenta a agência, os serviços e os canais de contato.',
+    category: 'Cliente',
+    year: 2024,
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'shadcn/ui'],
+    imgUrl: '/projects/aureus-agency.webp',
     imgAlt:
-      'Skål: landing page escura com a chamada sobre ingressos tokenizados e detalhes em verde',
-    color: '#5DBB3A',
-    codeUrl: 'https://github.com/oliver-zyn/skal',
-    demoUrl: 'https://skal-lading.netlify.app',
-  },
-  {
-    slug: 'reaction-time',
-    title: 'Reaction Time',
-    description:
-      'Teste de reflexo: clique no círculo assim que ele mudar de cor e veja o seu tempo de reação.',
-    category: 'Estudo',
-    year: 2022,
-    stack: ['React', 'TypeScript', 'React Router'],
-    imgUrl: '/projects/reaction-time.webp',
-    imgAlt:
-      'Reaction Time: fundo roxo com o resultado "O seu tempo foi de 0.28 segundos"',
-    color: '#8F6BFF',
-    codeUrl: 'https://github.com/oliver-zyn/reaction-time',
-    demoUrl: 'https://time-reaction.netlify.app',
+      'Aureus Agency: página roxa com a chamada "Decole sua presença digital" e a ilustração de um foguete',
+    color: '#F2C465',
+    codeUrl: 'https://github.com/oliver-zyn/aureus-agency-v2',
+    demoUrl: 'https://aureus-agency-v2.vercel.app',
   },
 ]
