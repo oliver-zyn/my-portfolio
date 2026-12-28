@@ -1,6 +1,6 @@
 // Dados dos projetos, separados do layout: trocar a direção visual mexe só nos componentes.
 // As imagens ficam em public/projects e são servidas pelo próprio site.
-// `color` é a cor do projeto, tirada do print e clareada para ter contraste sobre o fundo do site.
+// `color` é a cor própria do projeto, distinta das outras e com contraste sobre o fundo do site.
 
 export type ProjectCategory =
   | 'Projeto pessoal'
