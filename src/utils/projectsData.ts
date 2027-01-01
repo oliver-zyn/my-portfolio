@@ -63,7 +63,7 @@ export const projects: Project[] = [
     slug: 'quale',
     title: 'Qualé',
     description:
-      'Acha os efeitos sonoros usados em um vídeo e diz o nome de cada um. A busca roda toda no navegador: o vídeo não sai do computador.',
+      'Acha os efeitos sonoros usados em um vídeo e diz o nome de cada um. A busca roda toda no navegador: o vídeo não sai do computador. Também funciona dentro do Premiere, num painel que marca cada som na linha do tempo.',
     category: 'Projeto pessoal',
     year: 2026,
     stack: ['React', 'TypeScript', 'WebAssembly', 'Web Workers', 'Vite'],
